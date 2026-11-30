@@ -1,5 +1,5 @@
 ! Title: uBlock filters (2026)
-! Last modified: Mon, 30 Nov 2026 06:12:11 +0000
+! Last modified: Mon, 30 Nov 2026 10:08:00 +0000
 ! Description: Filters optimized for uBlock, to be used along EasyList
 ! Homepage: https://github.com/uBlockOrigin/uAssets
 ! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
@@ -256,7 +256,9 @@ investing.com##+js(trusted-json-edit, .props.pageProps.state.authStore.isAdsFree
 
 ! https://github.com/uBlockOrigin/uAssets/issues/5799
 ! https://github.com/uBlockOrigin/uAssets/issues/18375
-pornhub.*##+js(rmnt, script, /\/interstitial\?|\\x/)
+! https://github.com/uBlockOrigin/uAssets/issues/17925
+pornhub.*##+js(edit-object-on-setter, VIDEO_SHOW, .interUrl)
+pornhub.*##+js(rmnt, script, \x)
 pornhub.*##+js(nostif, adsbytrafficjunkycontext)
 pornhub.*##+js(acs, Object.defineProperty, trafficjunky)
 pornhub.*##+js(nowoif, ads)
