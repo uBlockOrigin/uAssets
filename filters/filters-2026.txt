@@ -1,5 +1,5 @@
 ! Title: uBlock filters (2026)
-! Last modified: Tue, 01 Dec 2026 05:26:58 +0000
+! Last modified: Tue, 01 Dec 2026 14:37:35 +0000
 ! Description: Filters optimized for uBlock, to be used along EasyList
 ! Homepage: https://github.com/uBlockOrigin/uAssets
 ! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
@@ -2576,6 +2576,11 @@ zokaj.net##.zokaj-dlm-player-overlay:remove()
 
 ! https://github.com/uBlockOrigin/uAssets/issues/35566
 ||gayforfans.com/ac.js^
+!#if !cap_html_filtering
+gayforfans.com##+js(rmnt, script, window.open)
+!#else
+gayforfans.com##^script:has-text(window.open)
+!#endif
 
 ! https://github.com/AdguardTeam/AdguardFilters/issues/248530
 vidload.online##+js(rpnt, script, "popup_enabled":1, "popup_enabled":0)

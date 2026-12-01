@@ -1,6 +1,6 @@
 ! Title: uBlock filters
 ! Expires: 5 days
-! Last modified: Tue, 01 Dec 2026 09:57:43 +0000
+! Last modified: Tue, 01 Dec 2026 14:37:35 +0000
 ! Diff-Path: %diffpath%#ublock-filters
 ! Diff-Expires: 317 minutes
 ! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
@@ -26384,6 +26384,11 @@ zokaj.net##.zokaj-dlm-player-overlay:remove()
 ||bondeddarkenedswerve.com^
 ||gigaduckgo.com^
 ||gayforfans.com/ac.js^
+!#if !cap_html_filtering
+gayforfans.com##+js(rmnt, script, window.open)
+!#else
+gayforfans.com##^script:has-text(window.open)
+!#endif
 vidload.online##+js(rpnt, script, "popup_enabled":1, "popup_enabled":0)
 vsembed.com##+js(json-prune-fetch-response, data.ads_load, , propsToMatch, /api/stream)
 koddo.to##+js(json-prune, *, rot_url)
