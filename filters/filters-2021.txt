@@ -1,5 +1,5 @@
 ! Title: uBlock filters (2021)
-! Last modified: Tue, 01 Dec 2026 14:38:12 +0000
+! Last modified: Thu, 03 Dec 2026 22:15:08 +0000
 ! Description: Filters optimized for uBlock, to be used along EasyList
 ! Homepage: https://github.com/uBlockOrigin/uAssets
 ! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
@@ -3704,12 +3704,14 @@ pinterest.*##a[href*="&epik="]:upward([data-grid-item])
 !#if !env_mobile
 ! pinterest.*##[data-grid-item]:has([data-test-pin-id] [data-test-id^="one-tap-desktop"] > a[href^="http"][rel="nofollow"])
 !#else
-pinterest.*##[data-grid-item]:has([data-test-pin-id] a[href^="http"][rel] [data-test-id="pincard-oneTap-with-link"])
+pinterest.*##[role="listitem"]:has([data-test-id="pointer-events-wrapper"][style="pointer-events: auto; width: 100%;"] a[href^="/"][href$="/"]:not([href^="/pin/"]):not([data-test-id="pinrep-source-link"]))
 pinterest.*##div[role="listitem"]:has(div[data-test-id="related-pins-name"] > div[role="button"] > div + div > div[style="-webkit-line-clamp: 1;"]):not(:has(a[href*="/pin/"]))
 pinterest.*##+js(trusted-rpfr, '/\{"node":\{"__typename":"Pin"[^}]+"board":\{[^}]+"owner":\{[^}]+\}[^}]+\}[^}]+"isPromoted":true.+?"cursor":null\},/g', '', /stream)
 !#endif
 ! https://github.com/uBlockOrigin/uAssets/issues/25614#issuecomment-7030399238
 pinterest.*##+js(json-edit, ..data.*[?.is_promoted==true])
+! https://github.com/uBlockOrigin/uAssets/issues/25614#issuecomment-7389746723
+pinterest.*##+js(json-edit, ..data.*[?.rich_summary.products[0]])
 ! https://www.reddit.com/r/uBlockOrigin/comments/1cnhfyd/ublock_detected_on_pinterest_today_firefox/
 @@*$ghide,domain=pinterest.*
 
