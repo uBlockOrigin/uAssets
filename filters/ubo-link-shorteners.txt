@@ -1,5 +1,5 @@
 ! Title: uBlock filters – Link shorteners
-! Last modified: Sat, 05 Dec 2026 09:36:24 +0000
+! Last modified: Sat, 05 Dec 2026 10:58:08 +0000
 ! Expires: 5 days
 ! Description: Filters optimized for uBlock, to be used along EasyList
 ! Homepage: https://github.com/uBlockOrigin/uAssets
@@ -1908,6 +1908,19 @@ pahe.plus##+js(aeld, /^(?:pointerdown|touchstart|pointerup|touchend|mousedown|mo
 pahe.plus##+js(aopw, onclick)
 pahe.plus##+js(aopw, onmousedown)
 pahe.plus##[href*=".js"]
+! Will merge later
+intercelestial.com##a[target="_blank"][style*="position"][rel]
+intercelestial.com##+js(aeld, , eat(ev))
+intercelestial.com##+js(aeld, click, run(e))
+intercelestial.com##+js(aopw, onclick)
+intercelestial.com##+js(aopw, onmousedown)
+intercelestial.com##+js(trusted-override-element-method, HTMLAnchorElement.prototype.dispatchEvent, 'a[target], a[target][style*="display: none;"]')
+intercelestial.com##+js(trusted-suppress-native-method, EventTarget.prototype.dispatchEvent, click|mousedown|pointerdown|touchstart, prevent)
+intercelestial.com##+js(trusted-prevent-dom-bypass, Element.prototype.appendChild)
+intercelestial.com##+js(set, Event.prototype.ctrlKey, true)
+intercelestial.com##+js(set, Element.prototype.closest, falseFunc)
+intercelestial.com##+js(set, Event.prototype.isTrusted, false)
+! Merge
 linegee.net,intercelestial.com,teknoasian.com##.right-sidebar.penci_sidebar.container,.penci-home-popular-posts.container,p,ul,li,[href*="s0-greate"],#sidebar,.post-pagination,.single-breadcrumb.penci-breadcrumb.container,.penci-move-title-above.post-image,#footer-section, .post-related, #comments, .post-share.tags-share-box, .alignleft.wp-caption
 linegee.net,intercelestial.com,teknoasian.com,pahe.plus##+js(nowoif)
 linegee.net,intercelestial.com,teknoasian.com,pahe.plus##[style*="display: block !important;"]:shadow([id])
