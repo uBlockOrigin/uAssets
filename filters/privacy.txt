@@ -587,14 +587,15 @@ bikesales.com.au##^html > head > :is([name="canonical"], [rel="canonical"]):not(
 *$permissions=idle-detection=(),from=~localhost|~127.0.0.1|~[::1]|~0.0.0.0|~[::]|~local
 *$permissions=keyboard-map=(),from=~localhost|~127.0.0.1|~[::1]|~0.0.0.0|~[::]|~local
 ! Privacy sandbox - https://developers.google.com/privacy-sandbox/private-advertising/setup/web/permissions-policy
+! Private State Tokens 
+*$permissions=private-state-token-issuance=(),from=~localhost|~127.0.0.1|~[::1]|~0.0.0.0|~[::]|~local
+*$permissions=private-state-token-redemption=(),from=~localhost|~127.0.0.1|~[::1]|~0.0.0.0|~[::]|~local
+!#if !ext_ubol
 ! Attribution Reporting 
 *$permissions=attribution-reporting=(),from=~localhost|~127.0.0.1|~[::1]|~0.0.0.0|~[::]|~local
 ! Federated Credential Management 
 ! Private Aggregation 
 *$permissions=private-aggregation=(),from=~localhost|~127.0.0.1|~[::1]|~0.0.0.0|~[::]|~local
-! Private State Tokens 
-*$permissions=private-state-token-issuance=(),from=~localhost|~127.0.0.1|~[::1]|~0.0.0.0|~[::]|~local
-*$permissions=private-state-token-redemption=(),from=~localhost|~127.0.0.1|~[::1]|~0.0.0.0|~[::]|~local
 ! Protected Audience 
 *$permissions=join-ad-interest-group=(),from=~localhost|~127.0.0.1|~[::1]|~0.0.0.0|~[::]|~local
 *$permissions=run-ad-auction=(),from=~localhost|~127.0.0.1|~[::1]|~0.0.0.0|~[::]|~local
@@ -602,6 +603,7 @@ bikesales.com.au##^html > head > :is([name="canonical"], [rel="canonical"]):not(
 ! User-Agent Client Hints
 ! Topics
 *$permissions=browsing-topics=(),from=~localhost|~127.0.0.1|~[::1]|~0.0.0.0|~[::]|~local
+!#endif
 !#endif
 
 ! https://github.com/uBlockOrigin/uAssets/issues/19100
@@ -2787,8 +2789,8 @@ evropa2.cz##+js(set-local-storage-item, /cnc_alien_invasion_code|pixelsLastFired
 ||ck.jp.ap.valuecommerce.com/servlet/referral?*&vc_url=$doc,urlskip=?vc_url
 ||hb.afl.rakuten.co.jp/hgc/*/?pc=$doc,urlskip=?pc
 !
-||dlaf.jp/home/dlaf/=/aid/*/url/$urlskip=/\/url\/(http.+)/ -uricomponent
-erogamescape.org,erogamescape.dyndns.org##+js(href-sanitizer, a[href^="https://dlaf.jp/home/dlaf/=/aid/"][href*="/url/http"], /\/url\/(http.+)/ -uricomponent)
+||dlaf.jp/*/url/http*$urlskip=/\/url\/(http.+)/ -uricomponent
+erogamescape.org,erogamescape.dyndns.org##+js(href-sanitizer, a[href^="https://dlaf.jp/"][href*="/url/http"], /\/url\/(http.+)/ -uricomponent)
 
 ! https://pagalfree.com/
 ||spexjs.com^
@@ -3416,19 +3418,30 @@ tiktok.com##+js(set-local-storage-item, /__tea_cache_events_.*/, $remove$)
 /prod/pni/fp.min.js?
 
 ! https://github.com/uBlockOrigin/uAssets/issues/34843
-fcportables.com,filecatchers.com##+js(no-fetch-if, method:POST body:/detect|trigger/)
-fcportables.com,filecatchers.com##+js(no-xhr-if, body:\u)
-fcportables.com,filecatchers.com##+js(no-fetch-if, body:\\u)
-||fcportables.com/p4on3l/
-||filecatchers.com/k5yy6w/
+fcportables.com,filecatchers.com##+js(rmnt, script, /'\\x|0X|0x/)
 
 ! https://github.com/uBlockOrigin/uAssets/issues/35405
 ||suikora.com/api/views
 
-! Merge in resource-abuse.txt
-!#include resource-abuse.txt
+! https://github.com/uBlockOrigin/uAssets/pull/35531
+||9news.com/*?v=*-*-*-*-$1p,script
+
+! https://github.com/uBlockOrigin/uAssets/issues/35587
+||kiiitv.com/*?v=*-*-*-*-$1p,script
+
+! https://github.com/uBlockOrigin/uAssets/issues/34743
+||analytics.aryplus.tv^
 
 ! https://github.com/uBlockOrigin/uAssets/discussions/35401
 !#if ext_devbuild
 ||optimizely.com/js/$script,redirect=optimizely.js
 !#endif
+
+! merkur.de snowplow tracking
+/fdn/bootstrap/|$script
+
+! https://github.com/uBlockOrigin/uAssets/issues/35649
+||nuvorel.top/__sr_live/beat
+
+! Merge in resource-abuse.txt
+!#include resource-abuse.txt

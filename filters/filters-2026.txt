@@ -256,7 +256,9 @@ investing.com##+js(trusted-json-edit, .props.pageProps.state.authStore.isAdsFree
 
 ! https://github.com/uBlockOrigin/uAssets/issues/5799
 ! https://github.com/uBlockOrigin/uAssets/issues/18375
-pornhub.*##+js(rmnt, script, /\/interstitial\?|\\x/)
+! https://github.com/uBlockOrigin/uAssets/issues/17925
+pornhub.*##+js(edit-object-on-setter, VIDEO_SHOW, .interUrl)
+pornhub.*##+js(rmnt, script, \x)
 pornhub.*##+js(nostif, adsbytrafficjunkycontext)
 pornhub.*##+js(acs, Object.defineProperty, trafficjunky)
 pornhub.*##+js(nowoif, ads)
@@ -614,10 +616,10 @@ kaa.lt##+js(aeld, , /popMagic|shield/)
 kaa.lt##+js(nosiif, enforceVideoShield)
 kaa.lt##+js(nowoif, _blank)
 kaa.lt##+js(aost, document.createElement, startOrchestrator)
+kaa.lt##+js(rmnt, script, _0x)
 kaa.lt###fullscreen-ad-trap
 kaa.lt##a[href*=".html"][target="_blank"]
-||kaa.lt/*.html^$frame,1p
-||kaa.lt/*.html^$popup
+://kaa.lt^$frame,popup,1p
 ||kaa.lt/_nuxt/*.js?$script,1p,replace=/^.+TARGET_URL.+//s
 ||xgamehub.net/kaa/
 
@@ -911,8 +913,8 @@ embedplayer.xyz##meta[name^="ads-"]:remove()
 ||embedplayer.xyz/embed/guard.js$script,1p
 
 ! https://github.com/uBlockOrigin/uAssets/issues/32534
-worder.cat##+js(set, ab.dt, false)
-worder.cat##+js(trusted-replace-argument, document.getElementById, 0, json:"header", condition, /^[a-zA-Z]{15}$/)
+worder.cat##+js(rpnt, script, /var blk_key = \'[a-zA-Z]{15}\'/, var blk_key = 'header')
+worder.cat##+js(trusted-replace-argument, Document.prototype.getElementById, 0, json:"header", condition, /^[a-zA-Z]{15}$/)
 worder.cat##.ads
 
 ! https://github.com/uBlockOrigin/uAssets/issues/32414
@@ -1272,6 +1274,9 @@ www.deeplol.gg###summoner_content_box div[class^="sc-"]:not(.bigTooltip, .diamon
 ||wispbyte.com/client/scripts/wisp-guard.js$script
 ||wispbyte.com/client/scripts/wisp-cmp-bridge.js$script
 wispbyte.com##.slot-note
+wispbyte.com##+js(trusted-json-edit-fetch-response, .flags.rewardedAdsEnabled=false, propsToMatch, /dashboard)
+wispbyte.com##+js(trusted-json-edit-fetch-response, .flags.noAds=true, propsToMatch, /dashboard)
+wispbyte.com##+js(trusted-json-edit-fetch-response, .serverSource="freee", propsToMatch, /context)
 
 ! https://github.com/uBlockOrigin/uAssets/issues/33054
 wizzair.com##+js(set-session-storage-item, bookingSearchAlreadyOpened, true)
@@ -1473,6 +1478,8 @@ leakgallery.com##+js(set-cookie, adblock, 0)
 ||api.leakgallery.com/cfg/*/z?
 ||api.leakgallery.com/cfg/*/cpc?
 ||cdn.*.com/sdk/v*/dd.*.js^$script,3p
+||cdn.*.com/sdk/v1/video.instant.message.js|$script,3p
+||cdn.*.com/sdk/v1/video.shorts.js|$script,3p
 
 ! https://github.com/uBlockOrigin/uAssets/issues/33420
 scmp.com##+js(no-xhr-if, googlesyndication)
@@ -1539,7 +1546,7 @@ apps2app.com##+js(nowoif, _blank)
 apps2app.com##.ads
 
 ! https://github.com/uBlockOrigin/uAssets/issues/35448
-ilforumdeibrutti.is##+js(rmnt, script, adblock)
+ilforumdeibrutti.is##+js(rmnt, script, /adblock|simgad|publishertag|ad-banner|getcomputedstyle|offsetheight/i)
 
 ! https://github.com/uBlockOrigin/uAssets/issues/33555
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$script,redirect=google-ima.js,domain=i24news.tv
@@ -2418,12 +2425,6 @@ gcinee.com##+js(rmnt, script, offsetHeight)
 ! https://github.com/uBlockOrigin/uAssets/issues/35260
 @@||anime3rb.com^$ghide
 
-! https://www.reddit.com/r/uBlockOrigin/comments/1xqy4bc/adblock_detection/
-@@||maimuna.*-probe-$image,domain=maimuna.to
-@@||maimuna.to^$image,1p
-@@||maimuna.to^$ghide
-maimuna.to##div[id^="maimunka-ad-"]
-
 ! https://github.com/uBlockOrigin/uAssets/issues/35275
 erogames.to##+js(set, checkJuicyPopBlocked, noopFunc)
 ||owo.lewd.ninja^$3p
@@ -2507,6 +2508,9 @@ wasmarcade.com##+js(nowoif, _blank)
 
 ! https://github.com/AdguardTeam/AdguardFilters/issues/247507
 ||securepubads.g.doubleclick.net/tag/js/gpt.js$script,redirect=noop.js:10,domain=zeta-ai.io
+||securepubads.g.doubleclick.net/pagead/managed/js/gpt/m*/pubads_impl.js$script,redirect=noop.js,domain=zeta-ai.io
+zeta-ai.io##+js(set, googletag._loaded_, true)
+zeta-ai.io##+js(set, googletag.pubadsReady, true)
 
 ! https://github.com/uBlockOrigin/uAssets/issues/35479
 imgtag.co.kr##+js(nosiif, adsbygoogle)
@@ -2543,3 +2547,109 @@ sofaflix.icu##[aria-label*="Quảng cáo"]
 turtle4up.top##+js(nowoif)
 turtle4up.top##+js(json-prune-fetch-response, data.ads_onload ads_onload)
 turtle4up.top##+js(json-prune, stream.ads data.ads_onload ads_onload)
+
+! https://github.com/uBlockOrigin/uAssets/issues/35568
+@@||maimuna.ru^$image,1p
+@@||maimuna.ru^$ghide
+@@||maimuna.to^$image,1p
+@@||maimuna.to^$ghide
+maimuna.ru,maimuna.to##div[id^="maimunka-ad-"]
+maimuna.ru,maimuna.to##+js(spoof-css, div[id^="maimunka-ad-"], display, block)
+
+! https://github.com/uBlockOrigin/uAssets/issues/35570
+5play.org##.nx-ad
+5play.app##+js(nowoif, _blank)
+5play.app##+js(rpnt, script, count < 0, count > 0)
+
+! https://github.com/uBlockOrigin/uAssets/issues/35573
+ansembed.net##+js(nowoif)
+
+! https://github.com/uBlockOrigin/uAssets/issues/34743
+aryplus.tv##+js(no-fetch-if, method:HEAD)
+aryplus.tv##.col-sm-12.col-lg-3.fix-title.mobileMT-40.text-center:has(div[id^="gpt-slot-"])
+
+! https://github.com/uBlockOrigin/uAssets/issues/35564
+enlacito.com##+js(no-fetch-if, adsbygoogle, , , throttle, 40)
+finanzasdomesticas.com,quesonlosvaloreseticos.com##+js(no-fetch-if, ads-twitter.com)
+finanzasdomesticas.com,quesonlosvaloreseticos.com##+js(no-xhr-if, adsbygoogle)
+||pages.dev/miniads.png?ads=$redirect=3x2.png,image
+||ads-twitter.com/uwt.js$xhr,3p,redirect=noop.txt,domain=finanzasdomesticas.com|quesonlosvaloreseticos.com
+
+! https://github.com/uBlockOrigin/uAssets/issues/35592
+zenkaj.com,zokaj.net##+js(nowoif, _blank)
+zokaj.net##.zokaj-dlm-player-overlay:remove()
+||imasdk.googleapis.com/js/sdkloader/ima3.js$script,redirect=google-ima.js,domain=zenkaj.com
+||bondeddarkenedswerve.com^
+||gigaduckgo.com^
+
+! https://github.com/uBlockOrigin/uAssets/issues/35566
+||gayforfans.com/ac.js^
+!#if !cap_html_filtering
+gayforfans.com##+js(rmnt, script, window.open)
+!#else
+gayforfans.com##^script:has-text(window.open)
+!#endif
+
+! https://github.com/AdguardTeam/AdguardFilters/issues/248530
+vidload.online##+js(rpnt, script, "popup_enabled":1, "popup_enabled":0)
+
+! https://github.com/AdguardTeam/AdguardFilters/issues/248533
+vsembed.com##+js(json-prune-fetch-response, data.ads_load, , propsToMatch, /api/stream)
+
+! https://github.com/uBlockOrigin/uAssets/issues/35606
+koddo.to##+js(json-prune, *, rot_url)
+koddo.to##+js(json-prune, *, pop_type)
+||ironedbaloounfitly.cfd^
+||worncalmy.cfd^
+
+! https://github.com/uBlockOrigin/uAssets/issues/35614
+old-young.vip,russian18.vip,homexxx.vip,girlxxx.vip,cn-av.vip,thaiav.org,bbcuck.com,anime-jav.vip##+js(rmnt, script, detectAdBlock)
+
+! https://github.com/uBlockOrigin/uAssets/issues/35620
+||webtoons.com/ad/
+
+! https://github.com/uBlockOrigin/uAssets/issues/27647
+h-flash.com###adsframe_1
+h-flash.com##+js(trusted-replace-argument, document.getElementsByClassName, 0, json:"ln-en", condition, pagehead)
+h-flash.com##div[style="width:728px;height:110px"]
+
+! https://github.com/uBlockOrigin/uAssets/issues/35652
+desolate.zone##+js(nostif, getComputedStyle)
+
+! https://github.com/uBlockOrigin/uAssets/issues/25352
+@@||hoofoot.net^$ghide
+
+! https://github.com/uBlockOrigin/uAssets/issues/35665
+whentostream.com##+js(rmnt, script, 0x, includes, eval)
+whentostream.com##.wpa
+whentostream.com###block-61
+whentostream.com##.top-header > .ln-container > .row
+whentostream.com###block-60
+whentostream.com##.wordads-tag
+
+! https://github.com/uBlockOrigin/uAssets/issues/35649
+sulasokvid.icu,sulasok.mom##+js(nowoif)
+sulasokvid.icu,sulasok.mom###gate-layer
+||sulasok.mom/intro-video-webp.php
+||sulasokvid.icu/intro-video-webp.php
+||sulasokvid.icu/watch.php?id=$doc,frame,uritransform=/watch\.php/video.php/
+||sulasok.mom/watch.php?id=$doc,frame,uritransform=/watch\.php/video.php/
+
+! https://github.com/uBlockOrigin/uAssets/issues/35650
+||sulasokvids.icu/intro-video-webp.php
+||sulasokvids.icu/watch.php?id=$doc,frame,uritransform=/watch\.php/video.php/
+
+! https://github.com/uBlockOrigin/uAssets/issues/35666
+anobii.com##+js(aost, ResizeObserver, checkBait)
+
+! https://github.com/uBlockOrigin/uAssets/issues/35686
+cracked-games.org##+js(nowoif)
+cracked-games.org##+js(rmnt, script, .offsetHeight)
+
+! https://github.com/uBlockOrigin/uAssets/issues/33400
+||polybuzz.ai/api/ad/
+
+! https://github.com/uBlockOrigin/uAssets/issues/35707
+hesgoal.ltd,hesgoal.wiki##+js(rmnt, script, .offsetHeight)
+||qzzfaxvnzi.com^
+||vjopuvukfukqub.com^
