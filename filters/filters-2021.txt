@@ -1,5 +1,5 @@
 ! Title: uBlock filters (2021)
-! Last modified: Tue, 08 Dec 2026 11:54:28 +0000
+! Last modified: Wed, 09 Dec 2026 05:18:10 +0000
 ! Description: Filters optimized for uBlock, to be used along EasyList
 ! Homepage: https://github.com/uBlockOrigin/uAssets
 ! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
@@ -3585,9 +3585,12 @@ pinterest.com##+js(json-edit, ..data.*[?.is_promoted==true])
 ! https://github.com/uBlockOrigin/uAssets/issues/25614#issuecomment-7389746723
 pinterest.com##+js(json-edit, ..data.*[?.recommendation_reason.reason=="PROMOTED_PIN"])
 pinterest.com##+js(json-edit, ..data.*[?..is_first_party_ad_personalization_enabled])
+pinterest.com##+js(json-edit, ..data.*[?.story_pin_data.has_affiliate_products==true])
 pinterest.com##+js(edit-inbound-object, Object.defineProperty, 2, .value.*[?.is_promoted==true])
 pinterest.com##+js(trusted-replace-outbound-text, TextDecoder.prototype.decode, /^\{.*?"ad_data":\{.+?"creative_type":.+?"is_promoted":true.+\}\s*$/)
 pinterest.com##+js(trusted-replace-outbound-text, TextDecoder.prototype.decode, /^\{.*?"is_promoted":true.+?"ad_data":\{.+?"creative_type":.+\}\s*$/)
+pinterest.com##+js(trusted-replace-node-text, script, '/\{"node_id":.+?"[0-9a-z]{8}":"[+\/0-9A-Za-z]{2800,}",/g', , includes, otaData)
+pinterest.com##+js(trusted-replace-xhr-response, '/\{"node_id":.+?"[0-9a-z]{8}":"[+\/0-9A-Za-z]{2800,}"\},/g', , /get/?source_url=)
 ! https://www.reddit.com/r/uBlockOrigin/comments/1cnhfyd/ublock_detected_on_pinterest_today_firefox/
 @@||pinterest.com^$ghide
 
