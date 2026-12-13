@@ -1,6 +1,6 @@
 ! Title: uBlock filters
 ! Expires: 5 days
-! Last modified: Sun, 13 Dec 2026 19:51:32 +0000
+! Last modified: Sun, 13 Dec 2026 20:27:00 +0000
 ! Diff-Path: %diffpath%#ublock-filters
 ! Diff-Expires: 317 minutes
 ! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
@@ -7587,13 +7587,17 @@ fuckingfast.*##+js(remove-node-text, script, '"+"')
 !#endif
 ! End cfd Popups
 @@||work.ink^$ghide
+@@||dexpredict.com^$frame,domain=work.ink
 ||securepubads.g.doubleclick.net/tag/js/gpt.js$script,redirect=googletagservices_gpt.js,domain=work.ink
 work.ink##+js(set, googletag.apiReady, true)
 work.ink##+js(set, googletag.pubadsReady, true)
 work.ink##+js(no-fetch-if, tag/js/gpt.js mode:no-cors)
 work.ink##+js(no-fetch-if, /securepubads\.g\.doubleclick\.net|outbrain|criteo|media\.net|adligature|quantserve|srvtrck|ohbayersbur/)
-work.ink##+js(nowoif, , 60, blank)
+work.ink##+js(set, document.hasFocus, falseFunc)
+work.ink##+js(nowoif, !work, 120, obj)
 work.ink##+js(trusted-override-element-method, HTMLAnchorElement.prototype.click, a[target="_blank"])
+work.ink##[id^="adplus-display-"]
+work.ink##.adplus-display
 ! Pahe.ink Adb
 pahe.ink,intercelestial.com##+js(aeld, click, /isTrusted|defaultPrevented|ctrlKey|metaKey|shiftKey|altKey|:getAttribute|tagName/, elements, document)
 /^https:\/\/pahe\.ink\/[-a-z0-9\/]+$/$script,1p,match-case
