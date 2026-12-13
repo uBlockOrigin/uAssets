@@ -2677,3 +2677,10 @@ javideo.net##+js(nowoif)
 ! https://github.com/uBlockOrigin/uAssets/issues/35844
 javeve.tv##+js(rmnt, script, puURL)
 javeve.tv##.text-center.pb-e-lg-40.pb-3
+
+! https://github.com/uBlockOrigin/uAssets/issues/35837
+!#if cap_html_filtering
+*$replace=/window\.dataLayer =/(function(){window.ow_bids=function(){};const end=Date.now()+30000;const check=()=>{if(Date.now()>=end)return;try{if(typeof window.invokeVideoPlayer==="function"){window.invokeVideoPlayer("");return}}catch(e){if(!(e instanceof ReferenceError)||!e.message.includes("KalturaPlayer"))return}setTimeout(check\,100)};setTimeout(check\,100)})();window.dataLayer =/,domain=zeebiz.com|zeenewspunjabi.com|zeenewsodia.com|zeenewskannada.com|zeenewstelugu.com|zee24kalak.in|zeenewstamil.com|zee24ghanta.com|zeenews.com|zee24taas.com
+!#else
+zeebiz.com,zeenewspunjabi.com,zeenewsodia.com,zeenewskannada.com,zeenewstelugu.com,zee24kalak.in,zeenewstamil.com,zee24ghanta.com,zeenews.com,zee24taas.com##+js(rpnt, script, window.dataLayer =, '/*start*/(function(){window.ow_bids=function(){};const end=Date.now()+30000;const check=()=>{if(Date.now()>=end)return;try{if(typeof window.invokeVideoPlayer==="function"){window.invokeVideoPlayer("");return}}catch(e){if(!(e instanceof ReferenceError)||!e.message.includes("KalturaPlayer"))return}setTimeout(check,100)};setTimeout(check,100)})();/*end*/window.dataLayer =', sedCount, 1)
+!#endif
