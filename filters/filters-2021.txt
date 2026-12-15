@@ -1,5 +1,5 @@
 ! Title: uBlock filters (2021)
-! Last modified: Sat, 12 Dec 2026 15:50:32 +0000
+! Last modified: Tue, 15 Dec 2026 16:41:15 +0000
 ! Description: Filters optimized for uBlock, to be used along EasyList
 ! Homepage: https://github.com/uBlockOrigin/uAssets
 ! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
@@ -3582,8 +3582,8 @@ pinterest.com##+js(trusted-rpfr, '/\{"node":\{"__typename":"Pin"[^}]+"board":\{[
 !#endif
 ! https://github.com/uBlockOrigin/uAssets/issues/25614#issuecomment-7389746723
 pinterest.com##+js(json-edit, ..data.*[?.story_pin_data.has_affiliate_products==true])
-pinterest.com##+js(json-edit, '$..data.*[?@./^[a-z0-9]{8}$/=/^[+\/\w-]{2800,}/]')
 pinterest.com##+js(edit-inbound-object, Object.getPrototypeOf, 0, .payload.response.resource_response.data.*[?.is_promoted==true])
+pinterest.com##+js(edit-outbound-object, Array.prototype.filter, $.*[?.is_promoted==true])
 ! https://www.reddit.com/r/uBlockOrigin/comments/1cnhfyd/ublock_detected_on_pinterest_today_firefox/
 @@||pinterest.com^$ghide
 
