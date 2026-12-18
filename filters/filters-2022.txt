@@ -592,7 +592,6 @@ surfline.com##+js(set, Object.prototype.isPremium, true)
 ! https://github.com/uBlockOrigin/uAssets/issues/19787
 *$script,domain=surfline.com,redirect-rule=noopjs
 surfline.com##+js(set, __BACKPLANE_API__.renderOptions.showAdBlock, '')
-surfline.com#@#.ad-box:not(#ad-banner):not(:empty)
 ! https://www.reddit.com/r/uBlockOrigin/comments/1b7o7gi/im_seeing_ads_on_surflinecom/
 surfline.com##+js(aeld, timeupdate, , elements, .quiver-cam-player--ad-not-running.quiver-cam-player--free video)
 ||cdn-surfline.com/*/preroll_$image,3p,domain=surfline.com
@@ -1679,12 +1678,6 @@ mathportal.org##ins.adsbygoogle
 mathportal.org##.googleOglasVrhCalculatorResp
 ||mathportal.org/log/
 
-! https://www.reddit.com/r/uBlockOrigin/comments/v2b6l4/asking_to_unblock_the_adblocker/
-! https://github.com/uBlockOrigin/uAssets/commit/8e9f9f843a337445a8fd71825470eb455e7c0ad0#commitcomment-75070676
-! https://github.com/uBlockOrigin/uAssets/issues/13808
-#@#.ad-placeholder
-##.ad-placeholder:not(#detect, #detect_ad_empire, #filter_ads_by_classname, .adsbox)
-
 ! 111.90.151.26 ads
 111.90.151.26##+js(aopr, preroll_helper.advs)
 111.90.151.26##+js(acs, jQuery, magnificPopup)
@@ -2334,7 +2327,6 @@ jpopsingles.eu##style[id$="-css"]:remove()
 
 ! https://github.com/uBlockOrigin/uAssets/issues/13931#issuecomment-1186193894
 apkcombo.com##+js(aeld, DOMContentLoaded, clientHeight)
-apkcombo.com##div[class*=-ad]
 apkcombo.com##p:has-text(Advertisement)
 
 ! https://github.com/uBlockOrigin/uAssets/issues/14370
@@ -3435,15 +3427,16 @@ chip.de##.ad-listing
 chip.de##.product__top-aside
 chip.de##.avast-box
 chip.de##.ae-banner
+chip.de##.Hor-0
 chip.de##.RUC-DownloadButton-Wrap:has(> span:has-text(/^ANZEIGE$/))
-chip.de##div:not([id], [class]):has(> div:only-child > div:only-child > a[href^="https://www.chip.de/test-kaufberatung/"]:only-child > img[src^="https://quadro.burda-forward.de/"]:only-child)
-chip.de##div:not([id], [class]):has(> div:only-child > a[href^="https://www.chip.de/test-kaufberatung/"]:only-child > img[src^="https://quadro.burda-forward.de/"]:only-child)
+chip.de##div:not([id], [class]):has(> span:only-child > span:empty:first-child + a[href^="https://www.chip.de/"] > picture > img[src^="https://quadro.burda-forward.de/"][alt=""]:only-child)
+chip.de##div:not([id], [class]):has(> span:only-child > span:only-child > span:empty:first-child + a[href^="https://www.chip.de/"] > picture > img[src^="https://quadro.burda-forward.de/"][alt=""]:only-child)
 ! restore speed (the anti adblock script causing lag spikes)
 !#if cap_html_filtering
-www.chip.de##^script:has-text(/\(\'[a-zA-Z]+\'\, [0-9]{3}\)\]\) \{/)
+www.chip.de##^script:has-text(/\(\'\w{4,13}\'\, \d{3}\)\]/)
 www.chip.de##^script:has-text(/\"\,\"clickp\"\:\"[0-9]{1,2}\"/)
 !#else
-www.chip.de##+js(rmnt, script, /\(\'[a-zA-Z]+\'\, [0-9]{3}\)\]\) \{/)
+www.chip.de##+js(rmnt, script, /\(\'\w{4\,13}\'\, \d{3}\)\]/)
 www.chip.de##+js(rmnt, script, /\"\,\"clickp\"\:\"[0-9]{1\,2}\"/)
 !#endif
 ||nah-versorger.de^$3p
@@ -3454,6 +3447,8 @@ www.chip.de##+js(rmnt, script, /\"\,\"clickp\"\:\"[0-9]{1\,2}\"/)
 ||free.webcompanion.com/*/*partner=*&campaign=$popup,doc
 ||free.webcompanion.com/*/*campaign=*&partner=$popup,doc
 ||bdu.bitdriverupdater.com/*&utm_source=$popup,doc
+||opera.com/de/partner/chipde?utm_source=chipde$popup,doc
+||avast.com/de-de/*&utm_source=chipde$popup,doc
 praxistipps.chip.de##div[data-bc-data-trackvars]
 ! https://github.com/orgs/uBlockOrigin/teams/ublock-filters-volunteers/discussions/448
 chip.de##:root:style(--topbanner-height-min:unset!important;--topbanner-height-max:unset!important;)

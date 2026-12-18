@@ -114,6 +114,8 @@ home-appliances.philips##body.modal-open:style(overflow: auto !important;)
 ! https://www.akkupojat.fi/
 akkupojat.fi###cookiesModal
 akkupojat.fi##html:style(overflow: auto !important)
+! https://github.com/AdguardTeam/AdguardFilters/issues/248917
+attakus.art##+js(set-cookie, cmplz_banner-status, dismissed)
 
 !!! Trusted scriptlets------------------------------------------------------------
 
@@ -759,6 +761,9 @@ penny-publish.blaetterkatalog.de##+js(trusted-set-local-storage-item, DM_prefs,'
 virgilio.it##+js(trusted-click-element, button.iubenda-cs-reject-btn)
 ! https://github.com/AdguardTeam/AdguardFilters/issues/248850
 canva.com##+js(trusted-click-element, ';xpath:/html/body/div[@data-is-layer-marker]//div[@role="dialog"]//button[contains(.,"Reject all cookies")]')
+! https://www.xda-developers.com/
+xda-developers.com>>##+js(trusted-click-element, [title="More Options"])
+xda-developers.com>>##+js(trusted-click-element, [title="Reject All"], , 500)
 
 !! Needs additional cookies
 
@@ -5811,3 +5816,12 @@ atlanticsuperstore.ca,fortinos.ca,maxi.ca,newfoundlandgrocerystores.ca,nofrills.
 
 ! reject
 marks.hn##+js(trusted-click-element, .ccm--decline-cookies, , 1000)
+
+! https://github.com/AdguardTeam/AdguardFilters/issues/249471
+gamingonlinux.com##+js(trusted-set-cookie-reload, gol_youtube_consent, yup)
+
+! Accept
+duunitori.fi##+js(trusted-click-element, when-visible:.gdpr-modal__button--accept)
+
+! Mandatory + functional
+hintaseuranta.fi##+js(trusted-set-cookie, cookieyes-consent, 'consent:yes,action:yes,necessary:yes,functional:yes,analytics:no,performance:no,advertisement:no,other:no', 1year)

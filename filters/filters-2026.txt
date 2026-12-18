@@ -798,6 +798,7 @@ mrexcel.com###bc-advert-top-wrapper
 mrexcel.com###adn-sticky
 
 ! https://github.com/uBlockOrigin/uAssets/issues/32325
+browser.lol##+js(set, HTMLScriptElement.prototype.onerror, undefined)
 browser.lol#@#.google-ads
 browser.lol##+js(nostif, window.getComputedStyle)
 
@@ -1112,13 +1113,13 @@ urbandictionary.com###ud-root > div[class]:has(div[class*="leaderboard"])
 
 ! https://github.com/uBlockOrigin/uAssets/issues/32782
 ! https://github.com/uBlockOrigin/uAssets/issues/34038
-vidbox.dev,vidbox.vc##+js(nostif, getComputedStyle)
-vidbox.dev,vidbox.vc##+js(no-fetch-if, method:HEAD)
-vidbox.dev,vidbox.vc##section[aria-label="Sponsored content"]
-vidbox.dev,vidbox.vc##.dark\:bg-black.pt-20.bg-white.w-full.z-10.relative > .lg\:px-8.md\:px-6.px-4.max-w-\[1440px\].mx-auto:has(#ad-container)
+vidbox.dev,vidbox.vc,vidbox.ac##+js(nostif, getComputedStyle)
+vidbox.dev,vidbox.vc,vidbox.ac##+js(no-fetch-if, method:HEAD)
+vidbox.dev,vidbox.vc,vidbox.ac##section[aria-label="Sponsored content"]
+vidbox.dev,vidbox.vc,vidbox.ac##.dark\:bg-black.pt-20.bg-white.w-full.z-10.relative > .lg\:px-8.md\:px-6.px-4.max-w-\[1440px\].mx-auto:has(#ad-container)
 ! https://github.com/uBlockOrigin/uAssets/issues/34167
-vidbox.dev,vidbox.vc##+js(nowoif, _blank)
-vidbox.dev,vidbox.vc##button[aria-label="Continue to player"]
+vidbox.dev,vidbox.vc,vidbox.ac##+js(nowoif, _blank)
+vidbox.dev,vidbox.vc,vidbox.ac##button[aria-label="Continue to player"]
 
 ! https://github.com/uBlockOrigin/uAssets/issues/32783
 world-iptv.club##+js(acs, setTimeout, /eeea5e31|new\s+Function/)
@@ -1547,6 +1548,9 @@ apps2app.com##.ads
 
 ! https://github.com/uBlockOrigin/uAssets/issues/35448
 ilforumdeibrutti.is##+js(rmnt, script, /adblock|simgad|publishertag|ad-banner|getcomputedstyle|offsetheight/i)
+||ilforumdeibrutti.is/js/site-core.js
+ilforumdeibrutti.is##style:has-text(html.sc-ok):remove()
+ilforumdeibrutti.is###sc-loading
 
 ! https://github.com/uBlockOrigin/uAssets/issues/33555
 ||imasdk.googleapis.com/js/sdkloader/ima3.js$script,redirect=google-ima.js,domain=i24news.tv
@@ -2277,6 +2281,8 @@ sabnzbd.org##.banner-tall
 ||ccnsad.com^
 
 ! https://github.com/uBlockOrigin/uAssets/issues/35117
+danet.vn##+js(no-fetch-if, method:HEAD)
+danet.vn##+js(set, HTMLScriptElement.prototype.onload, noopFunc)
 danet.vn##+js(nostif, .offsetHeight)
 
 ! https://github.com/uBlockOrigin/uAssets/issues/35142
@@ -2507,10 +2513,11 @@ startpage.com##+js(rpnt, script, /"(?:(?:ad_admiral|adblock_paywall)":[^\,}]*|ex
 wasmarcade.com##+js(nowoif, _blank)
 
 ! https://github.com/AdguardTeam/AdguardFilters/issues/247507
-||securepubads.g.doubleclick.net/tag/js/gpt.js$script,redirect=noop.js:10,domain=zeta-ai.io
+@@||securepubads.g.doubleclick.net/tag/js/gpt.js$script,redirect-rule,domain=zeta-ai.io
 ||securepubads.g.doubleclick.net/pagead/managed/js/gpt/m*/pubads_impl.js$script,redirect=noop.js,domain=zeta-ai.io
 zeta-ai.io##+js(set, googletag._loaded_, true)
 zeta-ai.io##+js(set, googletag.pubadsReady, true)
+zeta-ai.io##+js(set, HTMLScriptElement.prototype.onerror, undefined)
 
 ! https://github.com/uBlockOrigin/uAssets/issues/35479
 imgtag.co.kr##+js(nosiif, adsbygoogle)
@@ -2653,3 +2660,71 @@ cracked-games.org##+js(rmnt, script, .offsetHeight)
 hesgoal.ltd,hesgoal.wiki##+js(rmnt, script, .offsetHeight)
 ||qzzfaxvnzi.com^
 ||vjopuvukfukqub.com^
+
+! https://github.com/uBlockOrigin/uAssets/issues/35764
+comix.li,comix.ws,comix.st##.home-banner
+comix.li,comix.ws,comix.st##+js(nowoif)
+
+! https://github.com/uBlockOrigin/uAssets/issues/35767
+voembed.net##+js(rmnt, script, .visibility = 'hidden')
+voembed.net###uix_99_1
+
+! https://github.com/uBlockOrigin/uAssets/issues/35631
+portwatch-vi.xyz##.hero-copy > div:has(> div > a[rel~="sponsored"])
+portwatch-vi.xyz##main > section.wrap.section:not([id]):has(a[rel~="sponsored"])
+
+! https://github.com/uBlockOrigin/uAssets/issues/35845
+javideo.net##+js(nowoif)
+
+! https://github.com/uBlockOrigin/uAssets/issues/35844
+javeve.tv##+js(rmnt, script, puURL)
+javeve.tv##.text-center.pb-e-lg-40.pb-3
+
+! https://github.com/uBlockOrigin/uAssets/issues/35869
+texviewer.herokuapp.com##+js(nostif, /try{[a-z]\(\)}catch\([a-z]\){}/)
+
+! https://github.com/uBlockOrigin/uAssets/issues/35837
+zeebiz.com,zeenewspunjabi.com,zeenewsodia.com,zeenewskannada.com,zeenewstelugu.com,zee24kalak.in,zeenewstamil.com,zee24ghanta.com,zeenews.com,zee24taas.com##+js(rpnt, script, /\bwindow.dataLayer =/, "{let c=()=>self.KalturaPlayer?.setup&&self.invokeVideoPlayer?.call?self.invokeVideoPlayer(self.adTagUrlValue||''):setTimeout(c,150);setTimeout(c,150)}window.dataLayer =")
+
+! https://github.com/uBlockOrigin/uAssets/issues/35865
+yomi.to##[data-shb="1"]
+yomi.to##+js(nowoif)
+
+! https://github.com/uBlockOrigin/uAssets/issues/35841
+simpcity.cr##iframe[id^="__clb-spot_"]
+
+! https://github.com/uBlockOrigin/uAssets/issues/35877
+porofessor.gg##+js(rmnt, script, poroAdblockWall)
+
+! https://github.com/uBlockOrigin/uAssets/issues/35871
+express.co.uk##div[style^="bottom: 0px; left: 0px; position: fixed; width:"][style*="z-index: "]
+
+! https://github.com/uBlockOrigin/uAssets/issues/35860
+||tranimaci.com/api/ads?$xhr,1p
+tranimaci.com##+js(trusted-replace-argument, JSON.parse, 0, repl:/"preRollAds":/"noPreRollAds":/, condition, preRollAds)
+
+! https://github.com/uBlockOrigin/uAssets/issues/27406
+@@||lequipe.fr^$ghide
+
+! https://github.com/uBlockOrigin/uAssets/issues/35917
+||tools.realgm.com/catch_rp.js
+realgm.com##.container.clearfix.wrapper.main > div:first-child:has(sellwild-ad)
+realgm.com##.small-column-right > div:has(sellwild-ad)
+realgm.com##.interior-column-left > div:has(sellwild-ad)
+basketball.realgm.com##div.realgm-recirc:nth-of-type(7)
+
+! https://www.reddit.com/r/uBlockOrigin/comments/1yn1v95/
+||html-load.com^$script,xhr,domain=procyclingstats.com
+||vividcoast.me^$3p,script,redirect=noop.js
+procyclingstats.com##.desktop-ad
+
+! https://github.com/uBlockOrigin/uAssets/issues/35926
+lewdsteam.com##+js(rmnt, script, /visibility === 'hidden'|adConfig/)
+lewdsteam.com##.xpop
+lewdsteam.com###vs-floating-ad, .is-ad-loading
+lewdsteam.com##[href^="https://join.hentaisex3d.com"]
+||spicybox-generations.b-cdn.net^
+
+! https://github.com/AdguardTeam/AdguardFilters/issues/250070
+aagag.com##+js(trusted-prevent-xhr, pagead2.googlesyndication.com/pagead/js/adsbygoogle.js, join:;;length:8000-10000;;google)
+aagag.com##+js(trusted-prevent-xhr, ssl.pstatic.net/tveta/libs/glad/prod/gfp-core.js, join:;;length:8000-10000;;naver.com)

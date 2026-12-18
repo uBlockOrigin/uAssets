@@ -834,7 +834,7 @@ threads.com,threads.net##+js(json-prune, require.0.3.0.__bbox.define.[].2.is_lin
 bing.com##+js(href-sanitizer, body a[href^="/rebates/welcome?url=http"], ?url)
 ||bing.com/rebates/welcome?url=http$doc,urlskip=?url
 ||bing.com/alink/link?url=http$doc,urlskip=?url
-||bing.com/web/xlsc.aspx
+!||bing.com/web/xlsc.aspx
 ! https://github.com/uBlockOrigin/uAssets/issues/25344#issuecomment-5256727918
 bing.com##+js(href-sanitizer, a[href*="bing.com/ck/a"], ?u /^a1(.*)$/ -base64)
 ||bing.com/ck/a*u=a1$doc,urlskip=?u /^a1(.*)$/ -safebase64
@@ -1466,6 +1466,8 @@ flo.com.tr##+js(set-local-storage-item, /__anon_id|efl-uuid/, $remove$)
 gala.com##+js(set-local-storage-item, _gal1, $remove$)
 
 ! Query parameter stripping
+! https://github.com/AdguardTeam/AdguardFilters/issues/249209
+$removeparam=googsrc
 ! Google ads/analytics
 $removeparam=gbraid
 $removeparam=wbraid
@@ -3257,10 +3259,13 @@ vaughn.live##+js(no-fetch-if, method:POST body:zaraz)
 ||vaughn.live/vsz/
 
 ! https://github.com/uBlockOrigin/uAssets/issues/33072#issuecomment-4937969164
-x.com##+js(prevent-xhr, /api/1.1/flow/viewer.json)
-x.com##+js(prevent-xhr, /api/1.1/flow/timeline.json)
+x.com##+js(no-xhr-if, /api/1.1/flow/viewer.json)
+x.com##+js(no-xhr-if, method:/POST/i timeline.json)
+x.com##+js(no-fetch-if, method:/POST/i timeline.json)
 x.com##+js(proxy-apply-config, {"skipToString":true})
-x.com##+js(prevent-xhr, /api/1.1/graphql/viewer_context.json)
+x.com##+js(no-xhr-if, viewer_context.json)
+x.com##+js(no-fetch-if, viewer_context.json)
+||x.com/i/api/1.1/graphql/viewer_context.json$ping
 
 ! https://github.com/uBlockOrigin/uAssets/issues/12635#issuecomment-4982050273
 telegraph.co.uk##.onward-journey
@@ -3418,16 +3423,10 @@ tiktok.com##+js(set-local-storage-item, /__tea_cache_events_.*/, $remove$)
 /prod/pni/fp.min.js?
 
 ! https://github.com/uBlockOrigin/uAssets/issues/34843
-fcportables.com,filecatchers.com##+js(rmnt, script, /'\\x|0X|0x/)
+fcportables.com,filecatchers.com##+js(rmnt, script, /\\x|0X|0x|void function/)
 
 ! https://github.com/uBlockOrigin/uAssets/issues/35405
 ||suikora.com/api/views
-
-! https://github.com/uBlockOrigin/uAssets/pull/35531
-||9news.com/*?v=*-*-*-*-$1p,script
-
-! https://github.com/uBlockOrigin/uAssets/issues/35587
-||kiiitv.com/*?v=*-*-*-*-$1p,script
 
 ! https://github.com/uBlockOrigin/uAssets/issues/34743
 ||analytics.aryplus.tv^
@@ -3437,11 +3436,12 @@ fcportables.com,filecatchers.com##+js(rmnt, script, /'\\x|0X|0x/)
 ||optimizely.com/js/$script,redirect=optimizely.js
 !#endif
 
-! merkur.de snowplow tracking
-/fdn/bootstrap/|$script
-
 ! https://github.com/uBlockOrigin/uAssets/issues/35649
 ||nuvorel.top/__sr_live/beat
+
+! https://github.com/uBlockOrigin/uAssets/issues/32325
+||e.browser.lol^
+||api.browser.lol/v7/client/logs
 
 ! Merge in resource-abuse.txt
 !#include resource-abuse.txt
