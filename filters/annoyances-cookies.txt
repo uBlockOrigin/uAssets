@@ -1,5 +1,5 @@
 ! Title: uBlock filters – Cookie Notices
-! Last modified: Mon, 14 Dec 2026 18:45:17 +0000
+! Last modified: Sat, 19 Dec 2026 19:25:10 +0000
 ! Expires: 7 days
 ! Description: Filters optimized for uBlock Origin, to be used with EasyList's and/or Adguard's "Cookie Notices" list(s)
 ! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
@@ -5376,11 +5376,10 @@ helsenorge.no##+js(trusted-set-cookie, HN-Cookie-Consent, base64:eyJWaWRlb0Nvb2t
 ! https://github.com/uBlockOrigin/uAssets/issues/29898
 imaios.com##+js(trusted-click-element, div#continueWithoutAccepting, , 1000)
 
-! DPG Media owns lots of sites which redirect to one of these domains to ask for consent - embedded social media only
+! DPG Media owns lots of sites which redirect to one of these domains to ask for consent
 ! Sample pages: hln.be, nu.nl, tweakers.net
-autotrack.nl,myprivacy.dpgmedia.be,myprivacy.dpgmedia.nl,www.dpgmediagroup.com##+js(trusted-click-element, [id^="pg-"][id*="shadow"] >>> button#pg-accept-btn)
-! Clicking doesn't work on myprivacy.dpgmediagroup.net, reloading the page once redirects to www.dpgmediagroup.com, where clicking works
-myprivacy.dpgmediagroup.net##+js(set-cookie, dummy, 1, , reload, 1)
+myprivacy.dpgmedia.be,myprivacy.dpgmedia.nl,myprivacy.dpgmediagroup.net##+js(aeld, click, /isTrusted.*stopImmediatePropagation/)
+myprivacy.dpgmedia.be,myprivacy.dpgmedia.nl,myprivacy.dpgmediagroup.net##+js(trusted-click-element, body > div[id] >>> #pg-modal #pg-accept-btn)
 
 ! Necessary + preferences
 viper.patriotmemory.com##+js(trusted-set-cookie, fs-cc, %257B%2522id%2522%253A%2522WsCwWq4mY23eR7nPDUKlP%2522%252C%2522consents%2522%253A%257B%2522analytics%2522%253Afalse%252C%2522essential%2522%253Atrue%252C%2522marketing%2522%253Afalse%252C%2522personalization%2522%253Atrue%252C%2522uncategorized%2522%253Afalse%257D%257D, 1year)
