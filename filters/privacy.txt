@@ -1,5 +1,5 @@
 ! Title: uBlock filters – Privacy
-! Last modified: Sat, 19 Dec 2026 18:09:16 +0000
+! Last modified: Sun, 20 Dec 2026 10:16:25 +0000
 ! Expires: 7 days
 ! Description: |
 !   Some of these filters make use of the `important` filter option,`
@@ -1172,6 +1172,7 @@ www.youtube.com##+js(no-xhr-if, /\/api\/stats\/atr\?.+?&rt=\d+\.\d+.+?&volume=\d
 !#endif
 /e/*^ip=*^beacon=
 /e/*^ip=*^compression=
+/flags/?v=*&compression=
 ! petametrics
 ||petametrics.com^$~script
 ||petametrics.com/*/__activity.
@@ -3445,6 +3446,9 @@ fcportables.com,filecatchers.com##+js(rmnt, script, /\\x|0X|0x|void function/)
 
 ! https://github.com/uBlockOrigin/uAssets/issues/35944
 ||analytics.vixcloud.cc^
+
+! https://github.com/uBlockOrigin/uAssets/issues/35934
+||auth.freecode.sh/api/auth/freecode/analytics/
 
 ! Merge in resource-abuse.txt
 !#include resource-abuse.txt
