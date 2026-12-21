@@ -1,5 +1,5 @@
 ! Title: uBlock filters (2026)
-! Last modified: Mon, 21 Dec 2026 10:05:58 +0000
+! Last modified: Mon, 21 Dec 2026 14:46:17 +0000
 ! Description: Filters optimized for uBlock, to be used along EasyList
 ! Homepage: https://github.com/uBlockOrigin/uAssets
 ! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
@@ -703,14 +703,15 @@ y8.com###request-play-game-ad:remove()
 @@||simpmusic.org^$ghide
 simpmusic.org##.ezoic-ad-slot
 simpmusic.org##[aria-label="Sponsored offers"]
+simpmusic.org##+js(nowoif, _blank)
+simpmusic.org##div[tabindex="-1"]:not([class], [id]):has(> .flex > section > header > div > span:has-text(/adblock|ad block/i) )
+simpmusic.org##html:style(overflow: auto !important;)
+||simpmusic.org/_next/static/chunks/$script,1p,replace=/\!1\=\=\=navigator\.onLine/true/g
+||simpmusic.org/api/adblock-rules
 ! simpmusic.org##+js(no-fetch-if, mode:no-cors, length:10, {"type": "opaque"})
 ! simpmusic.org##+js(trusted-replace-argument, Object.getOwnPropertyDescriptor, 1, json:"none", condition, onerror)
 simpmusic.org##+js(no-xhr-if, googlesyndication)
 ! simpmusic.org##+js(set, HTMLImageElement.prototype.onerror, undefined)
-simpmusic.org##+js(nowoif, _blank)
-!#if env_chromium
-@@*$xhr,method=head,domain=simpmusic.org
-!#endif
 
 ! https://www.reddit.com/r/uBlockOrigin/comments/1rphb84/adblock_detection_on_httpsmyaewcom/
 myaew.com##+js(no-fetch-if, imasdk)
