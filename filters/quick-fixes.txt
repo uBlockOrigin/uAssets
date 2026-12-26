@@ -1,5 +1,5 @@
 ! Title: uBlock₀ filters – Quick fixes
-! Last modified: Sat, 26 Dec 2026 15:20:28 +0000
+! Last modified: Sat, 26 Dec 2026 20:14:48 +0000
 ! Expires: 8 hours
 ! Description: Immediate, temporary filters to fix websites
 ! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
@@ -582,6 +582,7 @@ socialxup.com##p:has(a[href*="xdepot.link"])
 
 ! https://pahe.ink/under-siege-1992-remastered-bluray-480p-720p-1080p-2160p/
 @@?$xhr,domain=intercelestial.com|pahe.plus|srnky.com|clksz.com|aii.sh|lnbzi.com|tpi.li|oii.la
+@@*$script,image,xhr,frame,css,other,1p,domain=intercelestial.com|pahe.plus
 @@||fp.antiadblockcore.com^$~doc,~popup,domain=intercelestial.com|pahe.plus|srnky.com|clksz.com|aii.sh|lnbzi.com|tpi.li|oii.la
 @@||h8ww9.clksz.com^
 @@||zmfcxr.srnky.com^
@@ -589,9 +590,6 @@ socialxup.com##p:has(a[href*="xdepot.link"])
 pahe.plus##footer, .text-left, #link-view > [href], .box-main > [href]
 pahe.plus##+js(set, blurred, false)
 ! New
-pahe.plus,intercelestial.com##+js(trusted-suppress-native-method, Document.prototype.createElement, /^area$/, prevent)
-pahe.plus,intercelestial.com##+js(aopr, HTMLAreaElement.prototype.href)
-pahe.plus,intercelestial.com##+js(aopr, HTMLIFrameElement.prototype.contentDocument)
 pahe.plus,intercelestial.com##+js(aeld, /^(?:pointerdown|pointerup|touchstart|touchend|mousedown|mouseup|click)$/, native code)
 intercelestial.com,pahe.plus##+js(trusted-suppress-native-method, MouseEvent, /^click$/, abort)
 intercelestial.com,pahe.plus##+js(trusted-suppress-native-method, Document.prototype.getElementsByName, /^(?=[0-9a-z]*[0-9])[0-9a-z]{8}$/, abort)
@@ -623,6 +621,7 @@ linegee.net,intercelestial.com,teknoasian.com,pahe.plus##+js(acs, atob, /__|aHR/
 pahe.ink,linegee.net,intercelestial.com,teknoasian.com,pahe.plus##[href*="adfractal.com"]
 pahe.ink,linegee.net,intercelestial.com,teknoasian.com,pahe.plus##[href*="admediacore.com"]
 intercelestial.com,pahe.plus##^script:has-text(-0x)
+intercelestial.com,pahe.plus##+js(rmnt, script, -0x)
 *$popup,domain=intercelestial.com|pahe.plus
 pahe.plus##^meta[name]
 pahe.plus##^template
@@ -634,19 +633,8 @@ srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##+js(trusted-suppress-native-
 srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##+js(trusted-suppress-native-method, parseInt, /^[0-9a-f]{2}$/|/^16$/, abort, /\/script\.min\.js/)
 srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##+js(trusted-suppress-native-method, String.prototype.substr, /^\d+$/|/^2$/, abort, /\/script\.min\.js/)
 srnky.com,clksz.com,aii.sh,lnbzi.com,tpi.li,oii.la##+js(trusted-suppress-native-method, String.fromCharCode, /^\d+$/, abort, /\/script\.min\.js/)
-intercelestial.com##+js(set, document.prerendering, true)
-intercelestial.com##html *:not(iframe):not(#close-sidebar-nav, #sidebar-nav, .penci-go-to-top-floating):matches-css(z-index: /^\d{5,}$/)
-intercelestial.com##+js(trusted-click-element, body:not(:has(#header)) button:has(> * > *), , 5000)
-intercelestial.com##body:has(#header) *:has(input[type="hidden"]):has(button):matches-css(position: fixed)
 pahe.plus##body *:has(a[href^="/"]):matches-css(position: fixed)
 pahe.plus##body *:has(a[href]):matches-css(z-index: /^1\d{9}$/)
-intercelestial.com,pahe.plus##body *:matches-css(backdrop-filter: /blur/)
-intercelestial.com,pahe.plus##+js(aopw, HTMLButtonElement.prototype.formTarget)
-intercelestial.com,pahe.plus##+js(aopw, HTMLButtonElement.prototype.formAction)
-intercelestial.com,pahe.plus##+js(trusted-suppress-native-method, Element.prototype.setAttribute, /^[Ff][Oo][Rr][Mm][AaTt]/, abort)
-intercelestial.com,pahe.plus##+js(aopw, HTMLFormElement.prototype.target)
-intercelestial.com,pahe.plus##+js(trusted-suppress-native-method, Element.prototype.setAttribute, /^[Ff][Oo][Rr][Mm]$/, abort)
-intercelestial.com,pahe.plus##+js(aopr, Element.prototype.setAttributeNode)
 pahe.plus##+js(aopw, HTMLAnchorElement.prototype.target)
 pahe.plus##+js(trusted-suppress-native-method, Element.prototype.setAttribute, /^[Tt][Aa][Rr][Gg][Ee][Tt]$/, abort)
 ! https://github.com/AdguardTeam/AdguardFilters/issues/245001
