@@ -1,6 +1,6 @@
 ! Title: uBlock filters
 ! Expires: 5 days
-! Last modified: Sat, 26 Dec 2026 12:11:26 +0000
+! Last modified: Sat, 26 Dec 2026 14:13:45 +0000
 ! Diff-Path: %diffpath%#ublock-filters
 ! Diff-Expires: 317 minutes
 ! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
@@ -7601,7 +7601,7 @@ work.ink##.adplus-display
 pahe.ink,intercelestial.com##+js(aeld, click, /isTrusted|defaultPrevented|ctrlKey|metaKey|shiftKey|altKey|:getAttribute|tagName/, elements, document)
 /^https:\/\/pahe\.ink\/[-a-z0-9\/]+$/$script,1p,match-case
 !#if cap_html_filtering
-pahe.ink##^script:min-text-length(50000)
+pahe.ink##^script:not([src]):min-text-length(5000)
 !#endif
 /^https?:\/\/pahe\.ink\/[0-9a-f]{5,12}\/[0-9a-f]{5,12}-[a-z]/$script
 /^https:\/\/pahe\.ink\/(?![^?#]*\.m?js(?:[?#]|$))[^?#]+$/$script,1p,domain=pahe.ink
@@ -7625,6 +7625,13 @@ pahe.ink##+js(set, Event.prototype.isTrusted, false)
 pahe.ink##+js(rmnt, script, /pushState[\s\S]+popstate/)
 pahe.ink##+js(aeld, popstate)
 pahe.ink##+js(set, history.pushState, noopFunc)
+/^https:\/\/pahe\.ink\/(?!cdn-cgi\/|wp-content\/(?:plugins\/(?:content-views-query-and-display-post-page|pt-content-views-pro|hcaptcha-for-forms-and-more)\/|themes\/sahifa\/js\/(?:html5|ilightbox\.packed|selectivizr-min|tie-scripts)\.js)|wp-includes\/js\/(?:jquery\/jquery(?:-migrate)?|comment-reply|wp-emoji-release|dist\/(?:hooks|i18n))(?:\.min)?\.js)/$script,1p,domain=pahe.ink
+/^https:\/\/pahe\.ink\/wp-(?:content|includes)\/(?:[^\/?#]+\/)*[^\/.?#]+$/$popup,domain=pahe.ink
+pahe.ink##+js(trusted-prevent-dom-bypass, Node.prototype.insertBefore)
+pahe.ink##+js(trusted-suppress-native-method, MouseEvent, /^click$/, abort)
+pahe.ink##+js(trusted-override-element-method, HTMLElement.prototype.click, a[target])
+pahe.ink##+js(rmnt, script, /^[\s\S]{5000}/)
+pahe.ink##body :empty:not([class], [id], [style], [src], [href], [type], [name], a, br, hr, i, iframe, span, td, th, svg *):style(position: absolute !important; clip-path: inset(50%) !important; pointer-events: none !important;)
 ||aii.sh/webroot/cloud_theme/img/downloadbaner.png
 *$xhr,redirect-rule=nooptext,domain=intercelestial.com|teknoasian.com|linegee.net|pahe.plus
 @@*$ghide,domain=intercelestial.com|teknoasian.com|linegee.net|pahe.plus|aii.sh|lnbzi.com|clksz.com|tpi.li|oii.la|srnky.com
