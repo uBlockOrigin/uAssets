@@ -1,6 +1,6 @@
 ! Title: uBlock filters
 ! Expires: 5 days
-! Last modified: Sun, 27 Dec 2026 13:27:09 +0000
+! Last modified: Sun, 27 Dec 2026 13:48:08 +0000
 ! Diff-Path: %diffpath%#ublock-filters
 ! Diff-Expires: 317 minutes
 ! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
@@ -7604,8 +7604,8 @@ pahe.ink,intercelestial.com##+js(aeld, click, /isTrusted|defaultPrevented|ctrlKe
 pahe.ink##^script:not([src]):min-text-length(5000)
 pahe.ink##^script[data-no-optimize]
 pahe.ink##^script:not([src], [type$="json"], [type="speculationrules"]):min-text-length(200):not(:has-text(/^\s*(?:var (?:PT_CV_PUBLIC|tie) = \{[^()]*\};[^()]*$|\( \( dropdownId \) => \{[\s\S]{600,900}$|\(\(\)=>\{'use strict';let loaded=!1,scrolled=[\s\S]{900,1200}$)/))
-pahe.ink##^style:not([id$="-inline-css"]):min-text-length(200):not(:has-text(/^\s*(?:\/\*\s*\* Custom CSS for Pahe|\.h-captcha\{|body\{\s*font-family:)/))
-pahe.ink##^style:has-text(/animation:[^;}]*\b(?:backwards|both)\b|\\0{0,4}[4-7][0-9a-f](?![0-9a-f])/i)
+pahe.ink##^style:min-text-length(200):not(:has-text(/^\s*(?:\/\*\s*\* Custom CSS for Pahe|\/\*! This file is auto-generated \*\/\s*\.wp-|\.h-captcha\{|:root\{--wp-|body\{\s*font-family:|img\.wp-smiley)/))
+pahe.ink##^style:has-text(/border-image|animation:[^;}]*\b(?:backwards|both)\b|\/wp-content\/uploads\/|\\(?:0000[4-7][0-9a-f]|0{0,3}[4-7][0-9a-f](?![0-9a-f]))/i)
 !#endif
 /^https?:\/\/pahe\.ink\/[0-9a-f]{5,12}\/[0-9a-f]{5,12}-[a-z]/$script
 /^https:\/\/pahe\.ink\/(?![^?#]*\.m?js(?:[?#]|$))[^?#]+$/$script,1p,domain=pahe.ink
@@ -7619,7 +7619,7 @@ pahe.ink##+js(aeld, click, run(e))
 pahe.ink##+js(aopw, onclick)
 pahe.ink##+js(aopw, onmousedown)
 pahe.ink##+js(trusted-override-element-method, HTMLAnchorElement.prototype.dispatchEvent, 'a[target], a[target][style*="display: none;"]')
-pahe.ink##+js(trusted-suppress-native-method, EventTarget.prototype.dispatchEvent, click|mousedown|pointerdown|touchstart, prevent)
+pahe.ink##+js(trusted-suppress-native-method, EventTarget.prototype.dispatchEvent, /\[object [MPT]ou?[a-z]{2\,5}Event/, prevent)
 pahe.ink##+js(trusted-prevent-dom-bypass, Element.prototype.appendChild)
 pahe.ink##+js(trusted-suppress-native-method, Node.prototype.appendChild, /^https:\/\/admediacore\.com\//, abort)
 pahe.ink##+js(trusted-suppress-native-method, Node.prototype.insertBefore, /^https:\/\/admediacore\.com\//, abort)
@@ -7629,16 +7629,17 @@ pahe.ink##+js(set, Event.prototype.isTrusted, false)
 pahe.ink##+js(rmnt, script, /pushState[\s\S]+popstate/)
 pahe.ink##+js(aeld, popstate)
 pahe.ink##+js(set, history.pushState, noopFunc)
-/^https:\/\/pahe\.ink\/(?!cdn-cgi\/|wp-content\/(?:plugins\/(?:content-views-query-and-display-post-page\/public\/assets\/js\/cv|pt-content-views-pro\/public\/assets\/js\/cvpro|hcaptcha-for-forms-and-more\/assets\/js\/apps\/hcaptcha)(?:\.min)?\.js(?:\?|$)|themes\/sahifa\/js\/(?:html5|ilightbox\.packed|selectivizr-min|tie-scripts)\.js)|wp-includes\/js\/(?:jquery\/jquery(?:-migrate)?|comment-reply|wp-emoji-release|dist\/(?:hooks|i18n))(?:\.min)?\.js)/$script,1p,domain=pahe.ink
+/^https:\/\/pahe\.ink\/(?!cdn-cgi\/|wp-content\/(?:plugins\/(?:content-views-query-and-display-post-page\/public\/assets\/js\/cv|pt-content-views-pro\/public\/assets\/js\/cvpro|hcaptcha-for-forms-and-more\/assets\/js\/apps\/hcaptcha)(?:\.min)?\.js(?:\?|$)|themes\/sahifa\/js\/(?:html5|ilightbox\.packed|selectivizr-min|tabs\.min|tie-scripts)\.js)|wp-includes\/js\/(?:jquery\/jquery(?:-migrate)?|comment-reply|wp-emoji-release|dist\/(?:hooks|i18n))(?:\.min)?\.js)/$script,1p,domain=pahe.ink
 /^https:\/\/pahe\.ink\/wp-(?:content|includes)\/(?:[^\/?#]+\/)*[^\/.?#]+$/$popup,domain=pahe.ink
 pahe.ink##+js(trusted-prevent-dom-bypass, Node.prototype.insertBefore)
 pahe.ink##+js(trusted-suppress-native-method, MouseEvent, /^click$/, abort)
 pahe.ink##+js(trusted-override-element-method, HTMLElement.prototype.click, a[target])
 pahe.ink##+js(rmnt, script, /^[\s\S]{5000}/)
 pahe.ink##+js(rmnt, script, /^(?!\s*(?:\{"(?:@context|prefetch|baseUrl)":|var (?:PT_CV_PUBLIC|tie) = \{|\( \( dropdownId \) => \{|\(\(\)=>\{'use strict';let loaded=!1\,scrolled=))[\s\S]{200}/)
-pahe.ink##+js(rmnt, style, /animation:[^;}]*\b(?:backwards|both)\b|\\0{0\,4}[4-7][0-9a-f](?![0-9a-f])/i)
-pahe.ink##*:not(.h-captcha)::before:style(background-image: none !important;)
-pahe.ink##*::after:style(background-image: none !important;)
+pahe.ink##+js(rmnt, style, /border-image|animation:[^;}]*\b(?:backwards|both)\b|\/wp-content\/uploads\/|\\(?:0000[4-7][0-9a-f]|0{0\,3}[4-7][0-9a-f](?![0-9a-f]))/i)
+pahe.ink##:is(#main-content, #main-content :is(.container, .content, .entry, .post-inner, .post-listing, .recent-blog, .item-list, .box, .timeline, .timeline li, .pt-cv-wrapper, .pt-cv-view, .pt-cv-page, .pt-cv-content-item)):style(border-image: none !important; background-image: none !important;)
+pahe.ink##*:not(.h-captcha)::before:style(background-image: none !important; border-image: none !important;)
+pahe.ink##*::after:style(background-image: none !important; border-image: none !important;)
 pahe.ink##+js(acs, String.fromCharCode, /\[2\,4\,1\,3\]/)
 pahe.ink##body :empty:not([class], [id], [style], [src], [href], [type], [name], a, br, hr, i, iframe, span, td, th, svg *):style(position: absolute !important; clip-path: inset(50%) !important; pointer-events: none !important;)
 ||aii.sh/webroot/cloud_theme/img/downloadbaner.png
