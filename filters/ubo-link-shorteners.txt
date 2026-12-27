@@ -1888,8 +1888,9 @@ pahe.ink,intercelestial.com##+js(aeld, click, /isTrusted|defaultPrevented|ctrlKe
 !#if cap_html_filtering
 pahe.ink##^script:not([src]):min-text-length(5000)
 pahe.ink##^script[data-no-optimize]
-pahe.ink##^script:not([src]):has-text(/\.hidden\b[\s\S]+setTimeout|setTimeout[\s\S]+\.hidden\b/)
-pahe.ink##^style:has-text(/:not\(\[style[\s\S]+@keyframes|@keyframes[\s\S]+:not\(\[style/i)
+pahe.ink##^script:not([src], [type$="json"], [type="speculationrules"]):min-text-length(200):not(:has-text(/^\s*(?:var (?:PT_CV_PUBLIC|tie) = \{[^()]*\};[^()]*$|\( \( dropdownId \) => \{[\s\S]{600,900}$|\(\(\)=>\{'use strict';let loaded=!1,scrolled=[\s\S]{900,1200}$)/))
+pahe.ink##^style:not([id$="-inline-css"]):min-text-length(200):not(:has-text(/^\s*(?:\/\*\s*\* Custom CSS for Pahe|\.h-captcha\{|body\{\s*font-family:)/))
+pahe.ink##^style:has-text(/animation:[^;}]*\b(?:backwards|both)\b|\\0{0,4}[4-7][0-9a-f](?![0-9a-f])/i)
 !#endif
 /^https?:\/\/pahe\.ink\/[0-9a-f]{5,12}\/[0-9a-f]{5,12}-[a-z]/$script
 /^https:\/\/pahe\.ink\/(?![^?#]*\.m?js(?:[?#]|$))[^?#]+$/$script,1p,domain=pahe.ink
@@ -1919,8 +1920,10 @@ pahe.ink##+js(trusted-prevent-dom-bypass, Node.prototype.insertBefore)
 pahe.ink##+js(trusted-suppress-native-method, MouseEvent, /^click$/, abort)
 pahe.ink##+js(trusted-override-element-method, HTMLElement.prototype.click, a[target])
 pahe.ink##+js(rmnt, script, /^[\s\S]{5000}/)
-pahe.ink##+js(rmnt, script, /\.hidden\b[\s\S]+setTimeout|setTimeout[\s\S]+\.hidden\b/)
-pahe.ink##+js(rmnt, style, /:not\(\[style[\s\S]+@keyframes|@keyframes[\s\S]+:not\(\[style/i)
+pahe.ink##+js(rmnt, script, /^(?!\s*(?:\{"(?:@context|prefetch|baseUrl)":|var (?:PT_CV_PUBLIC|tie) = \{|\( \( dropdownId \) => \{|\(\(\)=>\{'use strict';let loaded=!1\,scrolled=))[\s\S]{200}/)
+pahe.ink##+js(rmnt, style, /animation:[^;}]*\b(?:backwards|both)\b|\\0{0\,4}[4-7][0-9a-f](?![0-9a-f])/i)
+pahe.ink##*:not(.h-captcha)::before:style(background-image: none !important;)
+pahe.ink##*::after:style(background-image: none !important;)
 pahe.ink##+js(acs, String.fromCharCode, /\[2\,4\,1\,3\]/)
 pahe.ink##body :empty:not([class], [id], [style], [src], [href], [type], [name], a, br, hr, i, iframe, span, td, th, svg *):style(position: absolute !important; clip-path: inset(50%) !important; pointer-events: none !important;)
 
