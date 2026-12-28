@@ -1,6 +1,6 @@
 ! Title: uBlock filters – Quick fixes
 ! Expires: 12 hours
-! Last modified: Mon, 28 Dec 2026 18:37:23 +0000
+! Last modified: Mon, 28 Dec 2026 22:06:44 +0000
 ! Diff-Path: %diffpath%#ublock-quick-fixes
 ! Diff-Expires: 317 minutes
 ! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
@@ -472,7 +472,8 @@ socialxup.com##p:has(a[href*="xdepot.link"])
 ||if.chrismtilbury.com^$important,domain=intercelestial.com|pahe.plus|srnky.com|clksz.com|aii.sh|lnbzi.com|tpi.li|oii.la
 aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com#@#.td-post-template-default.td-container, .banner-inner
 aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com#@#a[href][target="_blank"]
-aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com##.banner-inner, a[href][target="_blank"]:style(position: absolute !important; left: -9999px !important;)
+aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com##a[href][target="_blank"]:style(visibility: hidden !important;)
+aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com##+js(spoof-css, a[href][target="_blank"], visibility, visible)
 @@||pagead2.googlesyndication.com^$xhr,domain=srnky.com|clksz.com|aii.sh|lnbzi.com|tpi.li|oii.la
 aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com#@#+js(no-fetch-if, googlesyndication)
 aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com#@#+js(set, blurred, false)
@@ -496,26 +497,32 @@ linegee.net,teknoasian.com##+js(set, navigator.userActivation.isActive, false)
 linegee.net,intercelestial.com,teknoasian.com,pahe.plus##+js(acs, atob, /__|aHR/)
 pahe.ink,linegee.net,intercelestial.com,teknoasian.com,pahe.plus##[href*="adfractal.com"]
 pahe.ink,linegee.net,intercelestial.com,teknoasian.com,pahe.plus##[href*="admediacore.com"]
+pahe.*#@#+js(aeld, , _0x)
 pahe.plus##+js(rpnt, script, /\"Got it\!\"\}\;.*/s, "Got it!"};)
 ||pahe.plus^$doc,replace=/("cookie_button":"Got it!"\};)[\s\S]{3000\,}?(\/\* \]\]> \*\/)/\$1\$2/
+||pahe.plus/js/gallery-fields.js$script,1p,important
+||pahe.plus/js/footer-touch.js$script,1p,important
 pahe.plus##^script:has-text(button.btn-captcha)
 pahe.plus##+js(rmnt, script, button.btn-captcha)
+pahe.plus##^body:has(#link-view) > :has(form button):not(:has(#link-view, header, footer))
+pahe.plus##body *:not(#cookie-pop, iframe, :has(iframe)):matches-css(position: fixed)
+pahe.plus##+js(rmnt, script, /javascript:|self\,document|void function/)
+pahe.plus##^script[data-cfasync="false"]:not([src])
 intercelestial.com##+js(set, HTMLButtonElement.prototype.__o1, 1)
 intercelestial.com,pahe.plus##^script:has-text(/^[\s\S]{60000}/)
 intercelestial.com,pahe.plus##+js(rmnt, script, /^[\s\S]{60000}/)
 intercelestial.com##+js(ra, style, body, stay)
-! intercelestial.com,pahe.plus##^script[data-cfasync="false"]:not([src])
 intercelestial.com,pahe.plus##+js(rmnt, script, /getOwnPropertyNames[\s\S]+ReferenceError/)
 intercelestial.com##^body:has(#header) > :has(button[formmethod]):not(:has(#header))
-pahe.plus##^body:has(#link-view) > :has(form button):not(:has(#link-view, header, footer))
 intercelestial.com##body:has(#header) *:not(#close-sidebar-nav, #sidebar-nav, .penci-go-to-top-floating, iframe, :has(iframe)):matches-css(position: fixed)
-pahe.plus##body *:not(#cookie-pop, iframe, :has(iframe)):matches-css(position: fixed)
 ! intercelestial.com,pahe.plus##+js(aopr, HTMLButtonElement.prototype.form)
 intercelestial.com,pahe.plus##^style:has-text(/animation:[^;}]*\b(?:backwards|both)\b/)
 intercelestial.com,pahe.plus##+js(rmnt, style, /animation:[^;}]*\b(?:backwards|both)\b/)
-intercelestial.com,pahe.plus##*::before:style(background-image: none !important;border-image: none !important; border-image-source: none !important;)
-intercelestial.com,pahe.plus##*::after:style(background-image: none !important;border-image: none !important; border-image-source: none !important;)
-intercelestial.com,pahe.plus##*:not(nav, [style*="background"]):style(background-image: none !important;border-image: none !important; border-image-source: none !important;)
+intercelestial.com,pahe.plus##*::before:style(background-image: none !important; border-image: none !important; border-image-source: none !important; content: none !important; list-style: none !important;)
+intercelestial.com,pahe.plus##*::after:style(background-image: none !important; border-image: none !important; border-image-source: none !important; content: none !important; list-style: none !important;)
+intercelestial.com,pahe.plus##*:not(nav, [style*="background"]):style(background-image: none !important; border-image: none !important; border-image-source: none !important; content: none !important; list-style: none !important;)
+intercelestial.com,pahe.plus##html > *:not(body)
+intercelestial.com,pahe.plus##a[href^="about:"]
 intercelestial.com##.alignleft.wp-caption:has(.myButton):style(display: block !important;)
 *$popup,domain=intercelestial.com|pahe.plus
 pahe.plus##^meta[name]
@@ -523,7 +530,7 @@ pahe.plus##^template
 pahe.plus##^:xpath('//*[@*[starts-with(name(),"on") and string-length()>700]]')
 pahe.plus##+js(rmnt, style, /"[\w\,-]{80\,}"/)
 pahe.plus##+js(rmnt, style, /(voice-family|hyphenate-character|font-feature-settings|font-variation-settings|list-style-type|speak-as|text-emphasis|will-change|content):\"[^:]{100\,150}/s)
-intercelestial.com##body > #soledad_wrapper > .penci-header-wrap > center[class] > :is(h4, button, br), body > #soledad_wrapper > center > form#xxc[method]:has(> input[name="ll_ct"] + input[name="ll_pop"]), body > #soledad_wrapper > .penci-single-wrapper > .penci-single-block > .penci-single-smore > #main > .theiaStickySidebar > article[id^="post"].type-post > .post-entry > #penci-post-entry-inner > center > :is(button, h4), body > #soledad_wrapper > .penci-single-wrapper > .penci-single-block > .penci-single-smore > #main > .theiaStickySidebar > article[id^="post"].type-post > .post-entry > #penci-post-entry-inner > div[id^="attachment_"] > center > button:others
+intercelestial.com##body > #soledad_wrapper > .penci-header-wrap > center[class] > :is(h4, button, br), body > #soledad_wrapper > center > form#xxc[method]:has(> input[name="ll_ct"] + input[name="ll_pop"]), body > #soledad_wrapper > .penci-single-wrapper > .penci-single-block > .penci-single-smore > #main > .theiaStickySidebar > article[id^="post"].type-post > .post-entry > #penci-post-entry-inner > center > :is(button, h4), body > #soledad_wrapper > .penci-single-wrapper > .penci-single-block > .penci-single-smore > #main > .theiaStickySidebar > article[id^="post"].type-post > .post-entry > #penci-post-entry-inner > div[id^="attachment_"] > center > button:others()
 pahe.plus##body *:has(a[href^="/"]):matches-css(position: fixed)
 pahe.plus##body *:has(a[href]):matches-css(z-index: /^1\d{9}$/)
 pahe.plus##+js(aopw, HTMLAnchorElement.prototype.target)
