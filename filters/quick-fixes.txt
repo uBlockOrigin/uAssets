@@ -583,16 +583,14 @@ socialxup.com##p:has(a[href*="xdepot.link"])
 ! https://pahe.ink/under-siege-1992-remastered-bluray-480p-720p-1080p-2160p/
 @@?$xhr,domain=intercelestial.com|pahe.plus|srnky.com|clksz.com|aii.sh|lnbzi.com|tpi.li|oii.la
 @@*$script,image,css,3p,domain=intercelestial.com|pahe.plus|srnky.com|clksz.com|aii.sh|lnbzi.com|tpi.li|oii.la
-@@.html|$frame,xhr,domain=intercelestial.com|pahe.plus
-@@||admediacore.com/r/$frame,domain=intercelestial.com|pahe.plus
-@@.js|$frame,domain=intercelestial.com|pahe.plus
-@@/^https:\/\/[^\/]+\/(?:[a-z0-9]{5,12}\/|watch\.\d+\.js\?key=[0-9a-f]{32})$/$frame,xhr,3p,domain=intercelestial.com|pahe.plus
+@@/^https:\/\/[^\/]+\/[^?]/$frame,xhr,3p,domain=intercelestial.com|pahe.plus
 @@*$script,image,xhr,frame,css,other,1p,domain=intercelestial.com|pahe.plus
 @@||fp.antiadblockcore.com^$~doc,~popup,domain=intercelestial.com|pahe.plus|srnky.com|clksz.com|aii.sh|lnbzi.com|tpi.li|oii.la
 @@||h8ww9.clksz.com^
 @@||zmfcxr.srnky.com^
 ! /(?<!litespeed)\/js\/[a-z0-9]{11,}(?:\.min)?\.m?js/$script,1p,important,redirect=noopjs,domain=intercelestial.com|pahe.plus
-/\/\d{1,2}\/[a-f0-9]{32}$/$important,domain=intercelestial.com|pahe.plus
+/\/\d{1,2}\/[a-f0-9]{32}$/$3p,important,domain=intercelestial.com|pahe.plus
+/\/js\/(?:layout|common)[a-z0-9]{6,8}\.m?js(?:\?|$)/$script,1p,important,redirect=noopjs,domain=intercelestial.com
 ||dd133.com/vignette.min.js$important,domain=intercelestial.com|pahe.plus
 *$script,1p,redirect-rule=noopjs,domain=intercelestial.com|pahe.plus
 *$image,redirect-rule=1x1.gif,domain=intercelestial.com|pahe.plus|srnky.com|clksz.com|aii.sh|lnbzi.com|tpi.li|oii.la
@@ -636,7 +634,7 @@ pahe.plus##+js(rpnt, script, /\"Got it\!\"\}\;.*/s, "Got it!"};)
 pahe.plus##^script:has-text(button.btn-captcha)
 pahe.plus##+js(rmnt, script, button.btn-captcha)
 intercelestial.com##+js(set, HTMLButtonElement.prototype.__o1, 1)
-intercelestial.com##+js(set, HTMLDivElement.prototype.isContentEditable, true)
+intercelestial.com,pahe.plus##+js(trusted-suppress-native-method, Object.getOwnPropertyNames, /^\[object Window\]$/, prevent)
 intercelestial.com,pahe.plus##^script:has-text(/^[\s\S]{60000}/)
 intercelestial.com,pahe.plus##+js(rmnt, script, /^[\s\S]{60000}/)
 intercelestial.com##+js(ra, style, body, stay)
