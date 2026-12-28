@@ -1,5 +1,5 @@
 ! Title: uBlock₀ filters – Quick fixes
-! Last modified: Mon, 28 Dec 2026 00:26:59 +0000
+! Last modified: Mon, 28 Dec 2026 11:17:27 +0000
 ! Expires: 8 hours
 ! Description: Immediate, temporary filters to fix websites
 ! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
@@ -586,6 +586,7 @@ socialxup.com##p:has(a[href*="xdepot.link"])
 @@.html|$frame,xhr,domain=intercelestial.com|pahe.plus
 @@||admediacore.com/r/$frame,domain=intercelestial.com|pahe.plus
 @@.js|$frame,domain=intercelestial.com|pahe.plus
+@@/^https:\/\/[^\/]+\/(?:[a-z0-9]{5,12}\/|watch\.\d+\.js\?key=[0-9a-f]{32})$/$frame,xhr,3p,domain=intercelestial.com|pahe.plus
 @@*$script,image,xhr,frame,css,other,1p,domain=intercelestial.com|pahe.plus
 @@||fp.antiadblockcore.com^$~doc,~popup,domain=intercelestial.com|pahe.plus|srnky.com|clksz.com|aii.sh|lnbzi.com|tpi.li|oii.la
 @@||h8ww9.clksz.com^
@@ -632,6 +633,10 @@ pahe.ink,linegee.net,intercelestial.com,teknoasian.com,pahe.plus##[href*="adfrac
 pahe.ink,linegee.net,intercelestial.com,teknoasian.com,pahe.plus##[href*="admediacore.com"]
 pahe.plus##+js(rpnt, script, /\"Got it\!\"\}\;.*/s, "Got it!"};)
 ||pahe.plus^$doc,replace=/("cookie_button":"Got it!"\};)[\s\S]{3000\,}?(\/\* \]\]> \*\/)/\$1\$2/
+pahe.plus##^script:has-text(button.btn-captcha)
+pahe.plus##+js(rmnt, script, button.btn-captcha)
+intercelestial.com##+js(set, HTMLButtonElement.prototype.__o1, 1)
+intercelestial.com##+js(set, HTMLDivElement.prototype.isContentEditable, true)
 intercelestial.com,pahe.plus##^script:has-text(/^[\s\S]{60000}/)
 intercelestial.com,pahe.plus##+js(rmnt, script, /^[\s\S]{60000}/)
 intercelestial.com##+js(ra, style, body, stay)
