@@ -109,8 +109,11 @@ www.youtube.com##+js(trusted-rpfr, '"adSlots"', '"no_ads"', /get_watch?)
 ! https://github.com/uBlockOrigin/uAssets/issues/27415#issuecomment-3276882899
 ||youtube.com/api/stats/atr?ns=*&ver=2&cmt=1.*&fs=0&*&euri&lact=$xhr,method=post,badfilter
 !
-www.youtube.com###toast:has(> #text-container > yt-formatted-string#text.yt-notification-action-renderer)
+!www.youtube.com###toast:has(> #text-container > yt-formatted-string#text.yt-notification-action-renderer)
 !www.youtube.com##.ytSnackbarContainerOpened:has(> .snackbarViewModelSwipeable > .snackbarViewModelEngagementBarWrapper .ytAttributedStringWhiteSpacePreWrap[style])
+! https://github.com/uBlockOrigin/uAssets/issues/30157#issuecomment-8181981960
+m.youtube.com##+js(trusted-edit-inbound-object, JSON.stringify, 0, [?.context.client.clientName=="MWEB"].playerRequest[?.playbackContext.contentPlaybackContext]+={"params":"eAFgAQ"})
+m.youtube.com##+js(json-edit-fetch-response, ..playerResponse.playerConfig.audioConfig.muteOnStart, propsToMatch, /get_watch)
 
 ! https://github.com/uBlockOrigin/uAssets/issues/3367
 ! web.facebook.com,www.facebook.com##+js(json-prune, require.0.3.0.__bbox.require.[].3.1.__bbox.result.data.viewer.sideFeed.nodes.0.{-}.nodes.0.rhc_ad)
