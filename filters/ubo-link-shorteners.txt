@@ -1887,6 +1887,7 @@ pahe.ink##+js(aeld, click, /isTrusted|defaultPrevented|ctrlKey|metaKey|shiftKey|
 pahe.ink##^script:not([src]):min-text-length(5000)
 pahe.ink##^script[data-no-optimize]
 pahe.ink##^script:not([src], [type$="json"], [type="speculationrules"]):min-text-length(200):not(:has-text(/^\s*(?:var (?:PT_CV_PUBLIC|tie) = \{[^()]*\};[^()]*$|\( \( dropdownId \) => \{[\s\S]{600,900}$|\(\(\)=>\{'use strict';let loaded=!1,scrolled=[\s\S]{900,1200}$)/))
+pahe.ink##^link[rel="stylesheet"]:not([id])
 pahe.ink##^style[media*="("]
 pahe.ink##^style:not(:has-text(/^\s*(?:\/\*\s*\* Custom CSS for Pahe|\/\*! This file is auto-generated \*\/\s*\.wp-|\.h-captcha\{|:root\{--wp-|body\{\s*font-family:|img\.wp-smiley|\.(?:entry|post-inner) (?:ul)?\.tabs-nav ?\+ ?(?:div)?\.pane|\.fluid-width-video-wrapper\{|img:is\(\[sizes)/))
 pahe.ink##^style:has-text(/border-image|animation:[^;}]*\b(?:backwards|both)\b|\/wp-content\/uploads\/|\\(?:0000[4-7][0-9a-f]|0{0,3}[4-7][0-9a-f](?![0-9a-f]))/i)
@@ -1913,7 +1914,11 @@ pahe.ink##+js(set, Event.prototype.isTrusted, false)
 pahe.ink##+js(rmnt, script, /pushState[\s\S]+popstate/)
 pahe.ink##+js(aeld, popstate)
 pahe.ink##+js(set, history.pushState, noopFunc)
-/^https:\/\/pahe\.ink\/(?!cdn-cgi\/|wp-content\/(?:plugins\/(?:content-views-query-and-display-post-page\/public\/assets\/js\/cv|pt-content-views-pro\/public\/assets\/js\/cvpro|hcaptcha-for-forms-and-more\/assets\/js\/apps\/hcaptcha)|themes\/sahifa\/js\/(?:html5|ilightbox\.packed|selectivizr-min|tabs|tie-scripts))(?:\.min)?\.js(?:\?|$)|wp-includes\/js\/(?:jquery\/jquery(?:-migrate)?|comment-reply|wp-emoji-release|dist\/(?:hooks|i18n))(?:\.min)?\.js(?:\?|$))/$script,1p,domain=pahe.ink
+/^https:\/\/(?!pahe\.ink\/(?:cdn-cgi\/|wp-content\/(?:plugins\/(?:content-views-query-and-display-post-page\/public\/assets\/js\/cv|pt-content-views-pro\/public\/assets\/js\/cvpro|hcaptcha-for-forms-and-more\/assets\/js\/apps\/hcaptcha)|themes\/sahifa\/js\/(?:html5|ilightbox\.packed|selectivizr-min|tabs|tie-scripts))(?:\.min)?\.js(?:\?|$)|wp-includes\/js\/(?:jquery\/jquery(?:-migrate)?|comment-reply|wp-emoji-release|dist\/(?:hooks|i18n))(?:\.min)?\.js(?:\?|$)))/$script,1p,domain=pahe.ink
+$script,1p,replace=/^[\s\S]+?\b(\w{1\,9})\.charAt\(\(\1\.indexOf\([\s\S]+$//,domain=pahe.ink
+*$script,3p,from=pahe.ink,to=~hcaptcha.com|~cloudflare.com
+/^https:\/\/(?!pahe\.ink\/(?:wp-content\/(?:litespeed\/css\/[0-9a-f]{32}\.css\?ver=|plugins\/[^?#]+\.css(?:\?|$)|themes\/sahifa\/(?:style|css\/ie[789]|css\/ilightbox\/[a-z-]+\/skin)\.css(?:\?|$))|wp-includes\/css\/[a-z.\/-]+\.css(?:\?|$)))/$stylesheet,1p,domain=pahe.ink
+$stylesheet,1p,replace=/(?:image-set|url)\([^)]*(?:\\|uploads)[^)]*\)/none/g,domain=pahe.ink
 /^https:\/\/pahe\.ink\/wp-(?:content|includes)\/(?:[^\/?#]+\/)*[^\/.?#]+$/$popup,domain=pahe.ink
 pahe.ink##+js(trusted-prevent-dom-bypass, Node.prototype.insertBefore)
 pahe.ink##+js(trusted-suppress-native-method, MouseEvent, /^click$/, abort)
@@ -1951,6 +1956,8 @@ intercelestial.com#@#+js(adjust-setTimeout, '', *, 0.1)
 ||tryedesign.com^$all
 ||apiguinee.org^
 ||redirectthisclick.buzz^
+||accountut.com^
+||demper.org^
 
 ! https://tpi.li/FKsK
 ! https://oii.la/DQqgX
