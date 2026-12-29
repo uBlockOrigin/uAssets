@@ -1914,10 +1914,11 @@ pahe.ink##+js(set, Event.prototype.isTrusted, false)
 pahe.ink##+js(rmnt, script, /pushState[\s\S]+popstate/)
 pahe.ink##+js(aeld, popstate)
 pahe.ink##+js(set, history.pushState, noopFunc)
-/^https:\/\/pahe\.ink\/(?!cdn-cgi\/|wp-content\/(?:plugins\/(?:content-views-query-and-display-post-page\/public\/assets\/js\/cv|pt-content-views-pro\/public\/assets\/js\/cvpro|hcaptcha-for-forms-and-more\/assets\/js\/apps\/hcaptcha)|themes\/sahifa\/js\/(?:html5|ilightbox\.packed|selectivizr-min|tabs|tie-scripts))(?:\.min)?\.js(?:\?|$)|wp-includes\/js\/(?:jquery\/jquery(?:-migrate)?|comment-reply|wp-emoji-release|dist\/(?:hooks|i18n))(?:\.min)?\.js(?:\?|$))/$script,1p,domain=pahe.ink
+/^https:\/\/(?!pahe\.ink\/(?:cdn-cgi\/|wp-content\/(?:plugins\/(?:content-views-query-and-display-post-page\/public\/assets\/js\/cv|pt-content-views-pro\/public\/assets\/js\/cvpro|hcaptcha-for-forms-and-more\/assets\/js\/apps\/hcaptcha)|themes\/sahifa\/js\/(?:html5|ilightbox\.packed|selectivizr-min|tabs|tie-scripts))(?:\.min)?\.js(?:\?|$)|wp-includes\/js\/(?:jquery\/jquery(?:-migrate)?|comment-reply|wp-emoji-release|dist\/(?:hooks|i18n))(?:\.min)?\.js(?:\?|$)))/$script,1p,domain=pahe.ink
+$script,1p,replace=/^[\s\S]+?\b(\w{1\,9})\.charAt\(\(\1\.indexOf\([\s\S]+$//,domain=pahe.ink
+*$script,3p,from=pahe.ink,to=~hcaptcha.com|~cloudflare.com
 /^https:\/\/(?!pahe\.ink\/(?:wp-content\/(?:litespeed\/css\/[0-9a-f]{32}\.css\?ver=|plugins\/[^?#]+\.css(?:\?|$)|themes\/sahifa\/(?:style|css\/ie[789]|css\/ilightbox\/[a-z-]+\/skin)\.css(?:\?|$))|wp-includes\/css\/[a-z.\/-]+\.css(?:\?|$)))/$stylesheet,1p,domain=pahe.ink
 $stylesheet,1p,replace=/(?:image-set|url)\([^)]*(?:\\|uploads)[^)]*\)/none/g,domain=pahe.ink
-*$popup,3p,from=pahe.ink,to=~intercelestial.com|~linegee.net|~teknoasian.com|~pahe.plus|~href.li|~subsource.net|~ibb.co|~imdb.com|~mydramalist.com|~discord.com|~discord.gg|~facebook.com|~t.me|~feedburner.com
 /^https:\/\/pahe\.ink\/wp-(?:content|includes)\/(?:[^\/?#]+\/)*[^\/.?#]+$/$popup,domain=pahe.ink
 pahe.ink##+js(trusted-prevent-dom-bypass, Node.prototype.insertBefore)
 pahe.ink##+js(trusted-suppress-native-method, MouseEvent, /^click$/, abort)
