@@ -644,6 +644,15 @@ pahe.plus##+js(rpnt, script, /\"Got it\!\"\}\;.*/s, "Got it!"};)
 ||pahe.plus^$doc,replace=/animation:[^;{}]*\bforwards\b[^;{}]*//g
 pahe.plus##^body:has(a.get-link) script:not([src]):has-text(/^[\s\S]{15000}/)
 ||pahe.plus^$doc,replace=/(?<=<script>)(?:(?!<\/script)[\s\S]){200\,4000}?(?=var LLPayload=)//
+||intercelestial.com^$doc,replace=/return\{(?:'ok'|"ok"|ok)\s*:\s*(?:!\([^()]*(?:\([^()]*\)[^()]*)*\)|!!\[\]|!0|true|1)\s*\,\s*(?:'path'|"path"|path)\s*:\s*['"]([A-Za-z])['"]\}/return arguments[0]['length']=0\,{'ok':!1,'path':'\$1'}/g
+||intercelestial.com^$doc,replace=/if\((\w+)\(\)\)(\w+)\[\2(?:\[['"]length['"]\]|\.length)\]=((?:'[^']*'|"[^"]*")(?:\+(?:'[^']*'|"[^"]*"))*);/if(\$1()&&0)\$2[\$2['length']]=\$3;/g
+||intercelestial.com^$doc,replace=/(\w+)\(\)&&\((\w+)\[\2(?:\[['"]length['"]\]|\.length)\]=((?:'[^']*'|"[^"]*")(?:\+(?:'[^']*'|"[^"]*"))*)\)/\$1()&&0/g
+||pahe.plus^$doc,replace=/return\{(?:'ok'|"ok"|ok)\s*:\s*(?:!\([^()]*(?:\([^()]*\)[^()]*)*\)|!!\[\]|!0|true|1)\s*\,\s*(?:'path'|"path"|path)\s*:\s*['"]([A-Za-z])['"]\}/return arguments[0]['length']=0\,{'ok':!1,'path':'\$1'}/g
+||pahe.plus^$doc,replace=/if\((\w+)\(\)\)(\w+)\[\2(?:\[['"]length['"]\]|\.length)\]=((?:'[^']*'|"[^"]*")(?:\+(?:'[^']*'|"[^"]*"))*);/if(\$1()&&0)\$2[\$2['length']]=\$3;/g
+||pahe.plus^$doc,replace=/(\w+)\(\)&&\((\w+)\[\2(?:\[['"]length['"]\]|\.length)\]=((?:'[^']*'|"[^"]*")(?:\+(?:'[^']*'|"[^"]*"))*)\)/\$1()&&0/g
+||intercelestial.com^$csp=script-src * 'unsafe-inline'
+||pahe.plus^$csp=script-src * 'unsafe-inline'
+intercelestial.com,pahe.plus##+js(aopw, HTMLScriptElement.prototype.text)
 pahe.plus##^script:has-text(button.btn-captcha)
 pahe.plus##+js(rmnt, script, button.btn-captcha)
 pahe.plus##^body:has(#link-view) > :has(form button):not(:has(#link-view, header, footer))
@@ -687,6 +696,7 @@ intercelestial.com###main > .theiaStickySidebar > .post > .container-single
 intercelestial.com##.penci-header-wrap:has(> center) ~ .penci-single-wrapper :is(#sidebar, .post-related, .post-comments, .post-pagination, .post-tags, .tags-share-box, .penci-breadcrumb)
 intercelestial.com,pahe.plus##img:is([src*="data:image/svg" i], [srcset*="data:image/svg" i]):not([data-src])
 intercelestial.com,pahe.plus##picture:has(> source[srcset*="data:image/svg" i])
+intercelestial.com,pahe.plus##svg:has(> image)
 *$popup,domain=intercelestial.com|pahe.plus
 pahe.plus##^meta[name]
 pahe.plus##^template
