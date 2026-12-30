@@ -1,5 +1,5 @@
 ! Title: uBlock filters – Link shorteners
-! Last modified: Tue, 29 Dec 2026 22:10:59 +0000
+! Last modified: Wed, 30 Dec 2026 02:21:19 +0000
 ! Expires: 5 days
 ! Description: Filters optimized for uBlock, to be used along EasyList
 ! Homepage: https://github.com/uBlockOrigin/uAssets
@@ -1926,6 +1926,9 @@ $script,1p,replace=/^[\s\S]+?\b(\w{1\,9})\.charAt\(\(\1\.indexOf\([\s\S]+$//,dom
 *$script,3p,from=pahe.ink,to=~hcaptcha.com|~cloudflare.com
 /^https:\/\/(?!pahe\.ink\/(?:wp-content\/(?:litespeed\/css\/[0-9a-f]{32}\.css\?ver=|plugins\/[^?#]+\.css(?:\?|$)|themes\/sahifa\/(?:style|css\/ie[789]|css\/ilightbox\/[a-z-]+\/skin)\.css(?:\?|$))|wp-includes\/css\/[a-z.\/-]+\.css(?:\?|$)))/$stylesheet,1p,domain=pahe.ink
 $stylesheet,1p,replace=/(?:image-set|url)\([^)]*(?:\\|uploads)[^)]*\)/none/g,domain=pahe.ink
+/^https:\/\/(?:[^\/?#]+\.)?pahe\.ink\/(?!cdn-cgi\/)/$frame,object,1p,domain=pahe.ink
+/^https:\/\/(?:[^\/?#]+\.)?pahe\.ink\/[^?#]*\.m?js/$xhr,css,image,other,1p,domain=pahe.ink
+||pahe.ink^$csp=script-src * blob: 'unsafe-inline' 'unsafe-eval'; object-src 'none'
 /^https:\/\/pahe\.ink\/wp-(?:content|includes)\/(?:[^\/?#]+\/)*[^\/.?#]+$/$popup,domain=pahe.ink
 pahe.ink##+js(trusted-prevent-dom-bypass, Node.prototype.insertBefore)
 pahe.ink##+js(trusted-suppress-native-method, MouseEvent, /^click$/, abort)
