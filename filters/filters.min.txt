@@ -1,6 +1,6 @@
 ! Title: uBlock filters
 ! Expires: 5 days
-! Last modified: Thu, 31 Dec 2026 15:02:26 +0000
+! Last modified: Thu, 31 Dec 2026 15:23:16 +0000
 ! Diff-Path: %diffpath%#ublock-filters
 ! Diff-Expires: 317 minutes
 ! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
@@ -7702,6 +7702,13 @@ financeguidz.com,techbixby.com,healthylifez.com,policiesreview.com,hosttbuzz.com
 financeguidz.com,techbixby.com,healthylifez.com,policiesreview.com,hosttbuzz.com,loanbixby.com,ensuretips.com###getnewlink, .wp2continuelink, .getmylink, #newtimer:others()
 ! n3x.me => fx.sopwe8.online - anti-adblock
 sopwe8.online##+js(set, googletag._loaded_, true)
+! n3x.me => move2link.co => siendu.com - ads, fake buttons
+siendu.com##+js(nowoif)
+siendu.com##+js(set-cookie, m2l_std, 1)
+siendu.com##:has(#next-top) > :not(:has(#next-top), #next-top, #next-bottom)
+siendu.com###next-top :is(span, button:not(:has(> .gap-2)))
+siendu.com##div:has(> iframe[title="Advertisement"])
+go.move2link.co##[class*="bg-move2link-ad"]
 *$script,3p,redirect=noop.js,domain=get4all.org
 @@||get4all.org^$ghide
 get4all.org##+js(no-fetch-if, method:HEAD)
