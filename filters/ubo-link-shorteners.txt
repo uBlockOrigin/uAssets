@@ -1,5 +1,5 @@
 ! Title: uBlock filters – Link shorteners
-! Last modified: Wed, 30 Dec 2026 23:23:45 +0000
+! Last modified: Thu, 31 Dec 2026 14:38:49 +0000
 ! Expires: 5 days
 ! Description: Filters optimized for uBlock, to be used along EasyList
 ! Homepage: https://github.com/uBlockOrigin/uAssets
@@ -1990,3 +1990,13 @@ financeguidz.com,techbixby.com,healthylifez.com,policiesreview.com,hosttbuzz.com
 
 ! n3x.me => fx.sopwe8.online - anti-adblock
 sopwe8.online##+js(set, googletag._loaded_, true)
+
+! https://get4all.org/go/VDWHjU
+*$script,3p,redirect=noop.js,domain=get4all.org
+@@||get4all.org^$ghide
+get4all.org##+js(no-fetch-if, method:HEAD)
+get4all.org##+js(trusted-replace-argument, Element.prototype.querySelectorAll, 0, json:"script", condition, /^iframe$/)
+get4all.org##+js(spoof-css, script, display, block, _rectw, 468, _recth, 60)
+get4all.org##+js(nowoif)
+get4all.org##+js(trusted-override-element-method, HTMLAnchorElement.prototype.click, a[target="_blank"])
+get4all.org#@#div[class^="ad-"]
