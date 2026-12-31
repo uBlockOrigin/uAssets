@@ -1,5 +1,5 @@
 ! Title: uBlock filters – Link shorteners
-! Last modified: Thu, 31 Dec 2026 14:38:49 +0000
+! Last modified: Thu, 31 Dec 2026 15:02:26 +0000
 ! Expires: 5 days
 ! Description: Filters optimized for uBlock, to be used along EasyList
 ! Homepage: https://github.com/uBlockOrigin/uAssets
@@ -1885,13 +1885,19 @@ pahe.ink##+js(aeld, click, /isTrusted|defaultPrevented|ctrlKey|metaKey|shiftKey|
 !#if cap_html_filtering
 pahe.ink##^script:not([src]):min-text-length(5000)
 pahe.ink##^script[data-no-optimize]
-pahe.ink##^script:not([src], [type$="json"], [type="speculationrules"]):min-text-length(200):not(:has-text(/^\s*(?:var (?:PT_CV_PUBLIC|tie) = \{[^()]*\};[^()]*$|\( \( dropdownId \) => \{[\s\S]{600,900}$|\(\(\)=>\{'use strict';let loaded=!1,scrolled=[\s\S]{900,1200}$)/))
+pahe.ink##^script:not([src], [type$="json"], [type="speculationrules"]):not(:has-text(/^\s*(?:var (?:PT_CV_PUBLIC|tie|HCaptchaMainObject) = \{[^()]*\};[^()]*$|window\.dataLayer = [\s\S]{0,160}$|jQuery\(document\)\.ready\(\s*function\s*\(\$?\)\s*\{\s*jQuery\("(?:\.menu-item|ul\.tabs-nav)"\)[\s\S]{0,90}$|\( \( dropdownId \) => \{[\s\S]{600,900}$|\(\(\)=>\{'use strict';let loaded=!1,scrolled=[\s\S]{900,1200}$)/))
 pahe.ink##^link[rel="stylesheet"]:not([id])
 pahe.ink##^style[media*="("]
-pahe.ink##^style:not(:has-text(/^\s*(?:\/\*\s*\* Custom CSS for Pahe|\/\*! This file is auto-generated \*\/\s*\.wp-|\.h-captcha\{|:root\{--wp-|body\{\s*font-family:|img\.wp-smiley|\.(?:entry|post-inner) (?:ul)?\.tabs-nav ?\+ ?(?:div)?\.pane|\.fluid-width-video-wrapper\{|img:is\(\[sizes)/))
+pahe.ink##^style:not(:has-text(/^\s*(?:\/\*\s*\* Custom CSS for Pahe[\s\S]{0,28500}|\/\*! This file is auto-generated \*\/\s*\.wp-[\s\S]{0,400}|\.h-captcha\{[\s\S]{0,4700}|:root\{--wp-block-[\s\S]{0,4700}|:root\{--wp--preset--[\s\S]{0,9800}|body\{\s*font-family:[\s\S]{0,4200}|(?:img\.wp-smiley|\.(?:entry|post-inner) (?:ul)?\.tabs-nav ?\+ ?(?:div)?\.pane|\.fluid-width-video-wrapper\{|img:is\(\[sizes)[\s\S]{0,360})$/))
 pahe.ink##^style:has-text(/border-image|animation:[^;}]*\b(?:backwards|both)\b|\/wp-content\/uploads\/|\\(?:0000[4-7][0-9a-f]|0{0,3}[4-7][0-9a-f](?![0-9a-f]))/i)
 pahe.ink##^template
 !#endif
+pahe.ink##:is(.inner-wrapper, #main-content, .content, .cat-box, .cat-box-content, .entry, .post-inner, .post-listing, .post-tabs-ver, .pane, .pt-cv-view, .pt-cv-page, .timeline-archive, .items-outer, .az-listing) > :is(div, section, article, aside):not([class], [id], [align])
+pahe.ink##:is(#main-content, #main-content :is(.content, .cat-box, .cat-box-content, .entry, .post-inner, .post-listing, .item-list, .box, .timeline, .items-outer))::before:style(content: none !important;)
+pahe.ink###main-content :is(.content, .cat-box, .cat-box-content, .entry, .post-inner, .post-listing, .item-list, .box, .timeline, .items-outer)::after:style(content: none !important;)
+pahe.ink##+js(rmnt, style, /^(?!\s*(?:\/\*\s*\* Custom CSS for Pahe[\s\S]{0\,28500}|\/\*! This file is auto-generated \*\/\s*\.wp-[\s\S]{0\,400}|\.h-captcha\{[\s\S]{0\,4700}|:root\{--wp-block-[\s\S]{0\,4700}|:root\{--wp--preset--[\s\S]{0\,9800}|body\{\s*font-family:[\s\S]{0\,4200}|(?:img\.wp-smiley|\.(?:entry|post-inner) (?:ul)?\.tabs-nav ?\+ ?(?:div)?\.pane|\.fluid-width-video-wrapper\{|img:is\(\[sizes)[\s\S]{0\,360})$)[\s\S]/)
+pahe.ink##+js(rmnt, script, /^(?!\s*(?:\{\s*"|\[\s*\{|var (?:PT_CV_PUBLIC|tie|HCaptchaMainObject) = \{[^()]*\};[^()]*$|window\.dataLayer = [\s\S]{0\,160}$|jQuery\(document\)\.ready\(\s*function\s*\(\$?\)\s*\{\s*jQuery\("(?:\.menu-item|ul\.tabs-nav)"\)[\s\S]{0\,90}$|\( \( dropdownId \) => \{[\s\S]{600\,900}$|\(\(\)=>\{'use strict';let loaded=!1\,scrolled=[\s\S]{900\,1200}$))[\s\S]/)
+||pahe.ink^$csp=img-src https:
 /^https?:\/\/pahe\.ink\/[0-9a-f]{5,12}\/[0-9a-f]{5,12}-[a-z]/$script
 /^https:\/\/pahe\.ink\/(?![^?#]*\.m?js(?:[?#]|$))[^?#]+$/$script,1p,domain=pahe.ink
 /^https:\/\/(?:[^\/?#]+\.)?pahe\.ink\/(?:[^?#0-9]*[0-9]){4}/$script,1p,domain=pahe.ink
