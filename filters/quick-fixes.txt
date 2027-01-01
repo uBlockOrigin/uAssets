@@ -9,10 +9,15 @@
 ! aternos anti adb
 @@||hb.vntsm.com/v4/live/vms/sites/aternos.org/index.js$script,domain=aternos.org
 @@||cdn.snigelweb.com/adengine/aternos.org/loader.js$script,domain=aternos.org
-aternos.org##.header-center:style(margin-top:-5000px !important;)
-aternos.org##.sidebar:style(width: 1.745px !important; padding: 1px !important)
-aternos.org##.ad-dfp:style(min-height: 0.1485mm !important; height: 0.1485mm !important;)
-aternos.org###placement-takeover
+aternos.org##body > .body > .header > .header-center:style(margin-top: -5000px !important;)
+aternos.org##body > .body .sidebar:has(> .display):style(width: 0 !important; min-width: 0 !important; padding: 0 !important; overflow: hidden !important;)
+aternos.org##body > .body .display:style(height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important;)
+aternos.org##body > .navigation-mobile .display:style(height: 0 !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important;)
+aternos.org##body > .body .instream
+aternos.org##body > #placement-takeover
+aternos.org##+js(ra, onload, script[id][onload], asap, quitAfter, 10)
+aternos.org##+js(aeld, load, /\}\)\(\)\?\(\(\)=>/, elements, window)
+aternos.org##+js(aeld, error, , elements, script)
 
 ! https://www.reddit.com/r/uBlockOrigin/comments/16lmeri/youtube_antiadblock_and_ads_september_18_2023/k1wl8df/
 ! https://github.com/uBlockOrigin/uAssets/issues/30157#issuecomment-8192708782
@@ -530,12 +535,10 @@ fo76db.com##+js(trusted-rpnt, script, / ads\.map[\S\s\n]+?join\(''\)/)
 
 ! https://github.com/uBlockOrigin/uAssets/issues/34009
 pdftoshokan.com##+js(aeld, /click|load/, /document\.location|pop\.|exo|cookie|\.php/)
-pdftoshokan.com##+js(nowoif, /ok_|pemsrv\.com|window\.location\.href/)
 pdftoshokan.com##+js(trusted-replace-argument, parseInt, 0, json:"1800000000000", condition, /^(179\d{10}|null)$/)
 pdftoshokan.com##+js(trusted-replace-argument, parseFloat, 0, json:"1800000000000", condition, /^(179\d{10}|null)$/)
 pdftoshokan.com##+js(trusted-replace-argument, Number, 0, json:"1800000000000", condition, /^179\d{10}$/)
 pdftoshokan.com##+js(trusted-replace-outbound-text, atob, /^https:\/\/s\.pemsrv\.com.+/, 'window.location.href')
-pdftoshokan.com##+js(set, doAdRedirect, noopFunc)
 !#if cap_html_filtering
 pdftoshokan.com##^script:has-text(/ad.?Config|prepare.?Pop|\/popunder|ads_host/)
 ||pdftoshokan.com^$script,replace=/if\s*\(\s*[-\$0-9A-Z_a-z]+\s*-\s*[-\$0-9A-Z_a-z]+\s*>\s*[-\$0-9A-Z_a-z]+\s*\*\s*\d+(e\d)?\s*\)/if(0)/
@@ -575,16 +578,10 @@ ligainsider.de##+js(nostif, /unknown|BLOCKED/i)
 iplookup.flagfox.net##.adsbygoogle
 
 ! https://github.com/AdguardTeam/AdguardFilters/issues/245421
-!#if !cap_html_filtering
-socialxup.com##+js(refresh-defuser)
-socialxup.com##+js(rmnt, script, /location\..+xdepot.*/)
-!#else
+!#if cap_html_filtering
 socialxup.com##^script:has-text(location)
 socialxup.com##^meta[http-equiv="refresh" i]
 !#endif
-socialxup.com##[data-track] a
-socialxup.com##div[role="complementary"] > div > div > div:not(:has(> a[data-track-context]))
-socialxup.com##p:has(a[href*="xdepot.link"])
 
 ! https://pahe.ink/under-siege-1992-remastered-bluray-480p-720p-1080p-2160p/
 @@?$xhr,domain=intercelestial.com|pahe.plus
@@ -618,9 +615,11 @@ aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com##+js(aeld, DOMContentLoaded, 
 aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com##^script:has-text(/\;break\;case|adblock_message/)
 aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com##+js(rmnt, script, /\;break\;case|adblock_message/)
 aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com##+js(set, blurred, false)
-$doc,replace=/<script\b([^>]*?\bsrc="https?:\/\/)[\w.-]+(?=\/cloud_theme\/build\/js\/script\.min\.js)/<script referrerpolicy="no-referrer"\$1shrinkearn.com/,domain=aii.sh|lnbzi.com|clksz.com|tpi.li|oii.la|srnky.com
+$doc,replace=/(id="captchaShortlink"[\s\S]*"captcha_type":"turnstile"[\s\S]*)<script\b[^>]*\/script\.min\.js[^>]*>/\$1<script>onloadTurnstileCallback=()=>turnstile.render("#captchaShortlink"\,{sitekey:app_vars.turnstile_site_key\,callback(){document.querySelector("#link-view .btn-captcha").disabled=false}})<\/script><script src="https:\/\/challenges.cloudflare.com\/turnstile\/v0\/api.js?onload=onloadTurnstileCallback&render=explicit">/,domain=aii.sh|lnbzi.com|clksz.com|tpi.li|oii.la|srnky.com
+$doc,replace=/(<script\b[^>]*\/script\.min\.js[^>]*>)/<script src="https:\/\/cdnjs.cloudflare.com\/ajax\/libs\/jquery\/3.6.4\/jquery.min.js"><\/script><script src="https:\/\/cdnjs.cloudflare.com\/ajax\/libs\/twitter-bootstrap\/3.4.1\/js\/bootstrap.min.js"><\/script><script src="https:\/\/cdnjs.cloudflare.com\/ajax\/libs\/clipboard.js\/2.0.11\/clipboard.min.js"><\/script>\$1/,domain=aii.sh|lnbzi.com|clksz.com|tpi.li|oii.la|srnky.com
 ! $doc,replace=/(<a\b[^>]*?)\btarget=(["']?)_blank\2(?=[^>]*>\s*<img)/\$1style="display:none!important" data-target="_blank"/g,domain=aii.sh|lnbzi.com|clksz.com|tpi.li|oii.la|srnky.com
-/cloud_theme/build/js/script.min.js$script,replace=/(?<=JavaScript requires jQuery"\);)[\s\S]*?(?=!function\(t\)\{"use strict";var e=jQuery\.fn\.jquery)|(?<=i\.call\(t\,e\)\}\)\}\)\}\(jQuery\);)[\s\S]*?(?=\/\*\*\s+\* Owl Carousel)|(?<=window\.Zepto\|\|window\.jQuery\,window\,document\);)[\s\S]*?(?=\/\*! WOW)|(?<=navigator\.userAgent\)\}\,e\}\(\)\}\)\.call\(this\);)[\s\S]*?(?=\/\*!\s+\* clipboard\.js)|(?<=e\.exports\}var n\,r\}\);)[\s\S]*?(?=if \(typeof WOW)//g,domain=aii.sh|lnbzi.com|clksz.com|tpi.li|oii.la|srnky.com
+/cloud_theme/build/js/script.min.js$script,replace=/^(?:[\s\S]*(?=var captchaShort;)|[\s\S]*(?=window\.onload = function)|[\s\S]*(?=var onloadTurnstileCallback))//,domain=aii.sh|lnbzi.com|clksz.com|tpi.li|oii.la|srnky.com
+/cloud_theme/build/js/script.min.js$script,replace=/\btry(?!\s*\{\s*(?:H\.apply|return[ !]|var n=c\.call|e&&m|e\(\)|n="true"|for\(;n<r|t=\(new C|r\.href|h=!1|t=a\(t|r\.send|b=this|localStorage|turnstile\.|grecaptcha\.|ACPuzzle\.))((?:\s|\/\*[\s\S]*?\*\/)*)\{/try\$1{throw 0;/g,domain=aii.sh|lnbzi.com|clksz.com|tpi.li|oii.la|srnky.com
 pahe.plus##+js(disable-newtab-links)
 pahe.plus##+js(set, blurred, false)
 ! New
@@ -640,16 +639,18 @@ pahe.plus##+js(rpnt, script, /\"Got it\!\"\}\;.*/s, "Got it!"};)
 ||pahe.plus^$doc,replace=/(?<=="|>|<!--)(\w{6\,16}?)[^<]{4000\,}\1(?="[\s>]|<\/|-->)//g
 ||intercelestial.com^$doc,replace=/(?<=="|>|<!--)(\w{6\,16}?)[^<]{4000\,}\1(?="[\s>]|<\/|-->)//g
 ||pahe.plus^$doc,replace=/(var (\w+)=\{\}\,(\w+)=\2;(?:\s*(?:\2|\3)\[(?:"(?:[^"\\]|\\.)*"\+?)+\]=(?:(?:"(?:[^"\\]|\\.)*"\+?)+|\w+);)*)(?:(?:(?!(?:\2|\3)\[)[\s\S])+?((?:\s*(?:\2|\3)\[(?:"(?:[^"\\]|\\.)*"\+?)+\]=(?:(?:"(?:[^"\\]|\\.)*"\+?)+|\w+);)+))?(?:(?!(?:\2|\3)\[)[\s\S]){15000\,}?(?:((?:\s*(?:\2|\3)\[(?:"(?:[^"\\]|\\.)*"\+?)+\]=(?:(?:"(?:[^"\\]|\\.)*"\+?)+|\w+);)+)(?:(?!(?:\2|\3)\[)[\s\S])+?)?(?=(?:\s*(?:\2|\3)\[(?:"(?:[^"\\]|\\.)*"\+?)+\]=(?:(?:"(?:[^"\\]|\\.)*"\+?)+|\w+);)*\s*<\/script)/\$1\$4\$5/
-pahe.plus##^body:has(a.get-link) script:not([src]):has-text(/^[\s\S]{15000}/)
 ||pahe.plus^$doc,replace=/(?<=<script>)(?:(?!<\/script)[\s\S]){200\,4000}?(?=var LLPayload=)//
 ||intercelestial.com^$doc,replace=/function \w+\((\w+)\)\{(?=var \w+=!\[\]\,\w+=!\[\]\,[^;]{3\,160};if\(\w+\(\1\,)/\$&\$1['length']=0;/g
 ||intercelestial.com^$doc,replace=/if\((\w+)\)\w+\(\w+\);else (?=(\w+)\(\);\}try\{setTimeout\(function\(\)\{)//g
 ||intercelestial.com^$doc,replace=/(?<=[;\s\/])if(?:\s|\/\*\w*\*\/)*\((?:\s|\/\*\w*\*\/)*(\w+)(?:\s|\/\*\w*\*\/)*\)(?:\s|\/\*\w*\*\/)*\{(?=(?:\s|\/\*\w*\*\/)*(\w+)(?:\s|\/\*\w*\*\/)*=[^;{}]{1\,30};(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\((?:\s|\/\*\w*\*\/)*\);(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\((?:\s|\/\*\w*\*\/)*\);(?:\s|\/\*\w*\*\/)*return(?:\s|\/\*\w*\*\/)*;?(?:\s|\/\*\w*\*\/)*\}(?:\s|\/\*\w*\*\/)*\2(?:\s|\/\*\w*\*\/)*=)/if(\$1&&0){/g
 ||intercelestial.com^$doc,replace=/(?<=\bif(?:\s|\/\*\w*\*\/)*\()(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*===[^;{}]{1\,30}\)(?=(?:\s|\/\*\w*\*\/)*(\w+)(?:\s|\/\*\w*\*\/)*\([^;{}]{1\,30}\);(?:\s|\/\*\w*\*\/)*if(?:\s|\/\*\w*\*\/)*\((?:\s|\/\*\w*\*\/)*!--(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\)(?:\s|\/\*\w*\*\/)*\1(?:\s|\/\*\w*\*\/)*\()/!1)/g
 ||intercelestial.com^$doc,replace=/<script([^>]*)>(self\[(?!(?:(?!<\/script)[\s\S])*?function \w+\((\w+)\)\{(?:\w+\['length'\]=0;)?var \w+=!\[\]\,\w+=!\[\]\,[^;]{3\,160};if\(\w+\(\3\,)[\s\S]{100000\,}?)<\/script>/<script\$1>if(0){\$2}<\/script>/
-||pahe.plus^$doc,replace=/(?<=\b\w+\[(?:"(?:[^"\\]|\\.)*"\+?)+\]=")(?=(?:[^"\\]|\\.){250})/)]}/g
-||pahe.plus^$doc,replace=/animation(?:-fill-mode)?:[^;{}]*\b(?:forwards|both)\b[^;{}]*//g
-||pahe.plus^$doc,replace=/(@(?:-\w+-)?keyframes[^{}]+\{\s*(?:to|100%)\s*\{[^{}]*?)\b(?:visibility|opacity|display)\s*:[^;{}]+/\$1/g
+||intercelestial.com^$doc,replace=/(\((?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\*(?:\s|\/\*\w*\*\/)*(?:\w+|\([^()]{1\,40}\))(?:\s|\/\*\w*\*\/)*\+(?:\s|\/\*\w*\*\/)*(\w+)(?:\s|\/\*\w*\*\/)*(?:\[[^\]]{1\,80}\]|\.(?:\s|\/\*\w*\*\/)*\w+)(?:\s|\/\*\w*\*\/)*\((?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\)(?:\s|\/\*\w*\*\/)*\)(?:\s|\/\*\w*\*\/)*\|(?:\s|\/\*\w*\*\/)*(?:\w+|\([^()]{1\,40}\))(?:\s|\/\*\w*\*\/)*;)/\$1\$2=(t=>t.length>\$2.length?\$2:t.padEnd(\$2.length))([[\/(?<=function \w+\((\w+)\)\{var \w+=)!\[\](\,\w+=)!\[\](?=\,[^;]{3\,160};if\(\w+\(\1\,)\/\,'\$\$1.length=0\$\$20']\,[\/if\(\w+\)\w+\(\w+\);else (?=\w+\(\);\}try\{setTimeout\(function\(\)\{)\/\,'']\,[\/if~\(~\w+~\)~\{(?=~(\w+)~=[^;{}]{1\,30};~\w+~\(~\);~\w+~\(~\);~return~;?~\}~\1~=)\/\,'if(0){']\,[\/\w+~===[^;{}]{1\,30}\)(?=~(\w+)~\([^;{}]{1\,30}\);~if~\(~!--~\w+~\)~\1~\()\/\,'!1)']].reduce((t\,r)=>t.replace(RegExp(r[0].source.replace(\/~\/g\,'(?:\\s|\\x2f\\*\\w*\\*\\x2f)*')\,'g')\,r[1])\,\$2));/g
+||intercelestial.com^$doc,replace=/(\btry(?:\s|\/\*\w*\*\/)*\{(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*(?:\[(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\](?:\s|\/\*\w*\*\/)*)?\((?:\s|\/\*\w*\*\/)*)(\w+)(?=(?:\s|\/\*\w*\*\/)*\)(?:\s|\/\*\w*\*\/)*;?(?:\s|\/\*\w*\*\/)*\}(?:\s|\/\*\w*\*\/)*catch\b)/\$1typeof \$2=='string'?[[\/(?<='detected':)(\w+)(?=\,'overlayShown':\1&&)\/\,'\$\$1=!1']\,[\/if~\(~\w+~\)~\{(?=~(\w+)~=[^;{}]{1\,30};~\w+~\(~\);~\w+~\(~\);~return~;?~\}~\1~=)\/\,'if(0){']\,[\/\w+~===[^;{}]{1\,30}\)(?=~(\w+)~\([^;{}]{1\,30}\);~if~\(~!--~\w+~\)~\1~\()\/\,'!1)']].reduce((t\,r)=>t.replace(RegExp(r[0].source.replace(\/~\/g\,'(?:\\s|\\x2f\\*\\w*\\*\\x2f)*')\,'g')\,r[1])\,\$2):\$2/g
+||pahe.plus^$doc,replace=/(\btry(?:\s|\/\*\w*\*\/)*\{(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*(?:\[(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\](?:\s|\/\*\w*\*\/)*)?\((?:\s|\/\*\w*\*\/)*)(\w+)(?=(?:\s|\/\*\w*\*\/)*\)(?:\s|\/\*\w*\*\/)*;?(?:\s|\/\*\w*\*\/)*\}(?:\s|\/\*\w*\*\/)*catch\b)/\$1typeof \$2=='string'?[[\/(?<=function \w+\((\w+)\)\{var \w+=)!\[\](\,\w+=)!\[\](?=\,[^;]{3\,160};if\(\w+\(\1\,)\/\,'\$\$1.length=0\$\$20']\,[\/(?<='detected':)(\w+)(?=\,'overlayShown':\1&&)\/\,'\$\$1=!1']\,[\/if~\(~\w+~\)~\{(?=~\w+~=[^;{}]{1\,16};~\w+~\(~\);~if~\(~\w+~\)~\w+~=[^;{}]{1\,16};~else\b)\/\,'if(0){']\,[\/if~\(~(\w+)~\)~return~;~\1~=[^;{}]{1\,16};~(?=\w+~=~\w+~;~if~\()\/\,'return;']].reduce((t\,r)=>t.replace(RegExp(r[0].source.replace(\/~\/g\,'(?:\\s|\\x2f\\*\\w*\\*\\x2f)*')\,'g')\,r[1])\,\$2):\$2/g
+||pahe.plus^$doc,replace=/(\b(\w+)(?:\s|\/\*\w*\*\/)*\+=(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*<(?:\s|\/\*\w*\*\/)*(?:\w+|\([^()]{1\,40}\))(?:\s|\/\*\w*\*\/)*\?(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\[(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\](?:\s|\/\*\w*\*\/)*:(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\[(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\](?:\s|\/\*\w*\*\/)*;?(?:\s|\/\*\w*\*\/)*\})/\$1\$2=[[\/if~\(~\w+~\)~\{(?=~\w+~=[^;{}]{1\,16};~\w+~\(~\);~if~\(~\w+~\)~\w+~=[^;{}]{1\,16};~else\b)\/\,'if(0){']\,[\/if~\(~(\w+)~\)~return~;~\1~=[^;{}]{1\,16};~(?=\w+~=~\w+~;~if~\()\/\,'return;']].reduce((t\,r)=>t.replace(RegExp(r[0].source.replace(\/~\/g\,'(?:\\s|\\x2f\\*\\w*\\*\\x2f)*')\,'g')\,r[1])\,\$2);/
+||pahe.plus^$doc,replace=/\bif(?:\s|\/\*\w*\*\/)*\((?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\)(?:\s|\/\*\w*\*\/)*\{(?=(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*=[^;{}]{1\,16};(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\((?:\s|\/\*\w*\*\/)*\);(?:\s|\/\*\w*\*\/)*if(?:\s|\/\*\w*\*\/)*\((?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*\)(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*=[^;{}]{1\,16};(?:\s|\/\*\w*\*\/)*else\b)/if(0){/
+||pahe.plus^$doc,replace=/\bif(?:\s|\/\*\w*\*\/)*\((?:\s|\/\*\w*\*\/)*(\w+)(?:\s|\/\*\w*\*\/)*\)(?:\s|\/\*\w*\*\/)*return(?:\s|\/\*\w*\*\/)*;(?:\s|\/\*\w*\*\/)*\1(?:\s|\/\*\w*\*\/)*=[^;{}]{1\,16};(?:\s|\/\*\w*\*\/)*(?=\w+(?:\s|\/\*\w*\*\/)*=(?:\s|\/\*\w*\*\/)*\w+(?:\s|\/\*\w*\*\/)*;(?:\s|\/\*\w*\*\/)*if(?:\s|\/\*\w*\*\/)*\()/return;/
 ||intercelestial.com^$csp=script-src * 'unsafe-inline'
 ||pahe.plus^$csp=script-src * 'unsafe-inline'
 ||pahe.plus^$csp=sandbox allow-downloads allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-presentation allow-same-origin allow-scripts allow-top-navigation
@@ -716,21 +717,12 @@ $script,1p,replace=/\;\s*try.{10,50}try.{80,380}(\?|=|return )String\.fromCharCo
 ! https://github.com/uBlockOrigin/uAssets/issues/25614
 pinterest.com##+js(trusted-rpnt, script, requestAnimationFrame(function(), /*start*/(()=>{"use strict";const t=JSON.parse\,e=new TextDecoder\,r=/^[a-z][0-9a-z]{7}$/\,o=["is_promoted"\,"isPromoted"\,"is_third_party_ad"\,"isThirdPartyAd"];let n=null;const c=XMLHttpRequest.prototype.setRequestHeader;function s(r\,o){try{const n=atob(r.replace(/[^-\w]/g\,"").replace(/-/g\,"+").replace(/_/g\,"/"))\,c=n.charCodeAt(0)|n.charCodeAt(1)<<8|n.charCodeAt(2)<<16;let s=2166136261;for(let t=0;t<o.length;t++)s=Math.imul(s+o.charCodeAt(t)+1\,16777619);s+=Math.imul(c+1\,2654435761);let i=3;const a=()=>(s=Math.imul(s\,1664525)+1013904223\,n.charCodeAt(i++)-(s>>>24)&255)\,l=a()|a()<<8|a()<<16;if(!(l>1)||6+l>n.length)return null;const u=new Uint8Array(l);for(let t=0;t<l;t++)u[t]=a();return t(e.decode(u))}catch{return null}}XMLHttpRequest.prototype.setRequestHeader=function(t\,e){return"x-pinterest-rk"===String(t).toLowerCase()&&(n=e)\,c.call(this\,t\,e)};const i=t=>o.some((e=>!0===t[e]));function a(t\,e){if(!t||"object"!=typeof t||Array.isArray(t))return!1;if(i(t))return!0;for(const[o\,n]of Object.entries(t))if("string"==typeof n&&r.test(o))for(const t of e){const e=s(n\,t);if(e)return i(e)}return!1}function l(t\,e){if(!t||"object"!=typeof t)return 0;let r=0;if(Array.isArray(t))for(let o=t.length-1;o>=0;o--)a(t[o]\,e)?(t.splice(o\,1)\,r++):r+=l(t[o]\,e);else for(const o of Object.values(t))r+=l(o\,e);return r}JSON.parse=function(e\,r){const o=t.call(this\,e\,r);try{if("string"==typeof e&&e.includes('"pin"')){n=o?.client_context?.app_version||n;const t=Array.from(document.scripts\,(t=>t.nonce));l(o\,[...new Set([n\,...t])].filter(Boolean).map((t=>`${t}:adFieldsPack`)))}}catch(t){}return o}})();document.currentScript.textContent=document.currentScript.textContent.replace(/\/\*start\*\/(.*)\/\*end\*\//\,"");/*end*/requestAnimationFrame(function(), sedCount, 1)
 
-! https://github.com/AdguardTeam/AdguardFilters/issues/249859
-||adwell.app^$3p,badfilter
-||adwell.app/sdk.js
-
 ! https://github.com/uBlockOrigin/uAssets/issues/36020
 @@||plicy.net^$ghide
 plicy.net##.adMiddleRect2Css
 plicy.net##ins.adsbygoogle[data-ad-client]
 plicy.net##ins.adsbygoogle[data-ad-slot]
 @@||pagead2.googlesyndication.com/pagead/js/adsbygoogle.js$script,redirect-rule,from=plicy.net
-
-! https://github.com/uBlockOrigin/uBlock-issues/issues/2347 temp
-rocketnews24.com,soranews24.com,youpouch.com##+js(set-attr, .lazy, src, [data-sco-src])
-rocketnews24.com,soranews24.com,youpouch.com##div[id$="content"] img.lazy:style(opacity: 1 !important;)
-rocketnews24.com,soranews24.com,youpouch.com##div[id^="post-"]:remove-class(hidden_share)
 
 ! https://github.com/uBlockOrigin/uAssets/issues/36066
 /^https:\/\/[0-9a-z]{6,12}\.(?:com|de|in)(?:\/[a-z]{2,10}){1,3}(?:\?id=\d+)?$/$script,xhr,3p,match-case,from=~edu|~gov,to=com|de|in,ipaddress=/^64\.120\.116\.15[34]$/,badfilter
