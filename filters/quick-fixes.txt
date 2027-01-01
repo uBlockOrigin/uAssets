@@ -1,5 +1,5 @@
 ! Title: uBlock₀ filters – Quick fixes
-! Last modified: Fri, 01 Jan 2027 09:18:27 +0000
+! Last modified: Fri, 01 Jan 2027 13:12:47 +0000
 ! Expires: 8 hours
 ! Description: Immediate, temporary filters to fix websites
 ! License: https://github.com/uBlockOrigin/uAssets/blob/master/LICENSE
@@ -610,9 +610,11 @@ aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com##+js(aeld, DOMContentLoaded, 
 aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com##^script:has-text(/\;break\;case|adblock_message/)
 aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com##+js(rmnt, script, /\;break\;case|adblock_message/)
 aii.sh,lnbzi.com,clksz.com,tpi.li,oii.la,srnky.com##+js(set, blurred, false)
-$doc,replace=/<script\b([^>]*?\bsrc="https?:\/\/)[\w.-]+(?=\/cloud_theme\/build\/js\/script\.min\.js)/<script referrerpolicy="no-referrer"\$1shrinkearn.com/,domain=aii.sh|lnbzi.com|clksz.com|tpi.li|oii.la|srnky.com
+$doc,replace=/(id="captchaShortlink"[\s\S]*"captcha_type":"turnstile"[\s\S]*)<script\b[^>]*\/script\.min\.js[^>]*>/\$1<script>onloadTurnstileCallback=()=>turnstile.render("#captchaShortlink"\,{sitekey:app_vars.turnstile_site_key\,callback(){document.querySelector("#link-view .btn-captcha").disabled=false}})<\/script><script src="https:\/\/challenges.cloudflare.com\/turnstile\/v0\/api.js?onload=onloadTurnstileCallback&render=explicit">/,domain=aii.sh|lnbzi.com|clksz.com|tpi.li|oii.la|srnky.com
+$doc,replace=/(<script\b[^>]*\/script\.min\.js[^>]*>)/<script src="https:\/\/cdnjs.cloudflare.com\/ajax\/libs\/jquery\/3.6.4\/jquery.min.js"><\/script><script src="https:\/\/cdnjs.cloudflare.com\/ajax\/libs\/twitter-bootstrap\/3.4.1\/js\/bootstrap.min.js"><\/script><script src="https:\/\/cdnjs.cloudflare.com\/ajax\/libs\/clipboard.js\/2.0.11\/clipboard.min.js"><\/script>\$1/,domain=aii.sh|lnbzi.com|clksz.com|tpi.li|oii.la|srnky.com
 ! $doc,replace=/(<a\b[^>]*?)\btarget=(["']?)_blank\2(?=[^>]*>\s*<img)/\$1style="display:none!important" data-target="_blank"/g,domain=aii.sh|lnbzi.com|clksz.com|tpi.li|oii.la|srnky.com
-/cloud_theme/build/js/script.min.js$script,replace=/(?<=JavaScript requires jQuery"\);)[\s\S]*?(?=!function\(t\)\{"use strict";var e=jQuery\.fn\.jquery)|(?<=i\.call\(t\,e\)\}\)\}\)\}\(jQuery\);)[\s\S]*?(?=\/\*\*\s+\* Owl Carousel)|(?<=window\.Zepto\|\|window\.jQuery\,window\,document\);)[\s\S]*?(?=\/\*! WOW)|(?<=navigator\.userAgent\)\}\,e\}\(\)\}\)\.call\(this\);)[\s\S]*?(?=\/\*!\s+\* clipboard\.js)|(?<=e\.exports\}var n\,r\}\);)[\s\S]*?(?=if \(typeof WOW)//g,domain=aii.sh|lnbzi.com|clksz.com|tpi.li|oii.la|srnky.com
+/cloud_theme/build/js/script.min.js$script,replace=/^(?:[\s\S]*(?=var captchaShort;)|[\s\S]*(?=window\.onload = function)|[\s\S]*(?=var onloadTurnstileCallback))//,domain=aii.sh|lnbzi.com|clksz.com|tpi.li|oii.la|srnky.com
+/cloud_theme/build/js/script.min.js$script,replace=/\btry(?!\s*\{\s*(?:H\.apply|return[ !]|var n=c\.call|e&&m|e\(\)|n="true"|for\(;n<r|t=\(new C|r\.href|h=!1|t=a\(t|r\.send|b=this|localStorage|turnstile\.|grecaptcha\.|ACPuzzle\.))((?:\s|\/\*[\s\S]*?\*\/)*)\{/try\$1{throw 0;/g,domain=aii.sh|lnbzi.com|clksz.com|tpi.li|oii.la|srnky.com
 pahe.plus##+js(disable-newtab-links)
 pahe.plus##+js(set, blurred, false)
 ! New
