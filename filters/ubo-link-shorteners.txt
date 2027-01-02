@@ -1,5 +1,5 @@
 ! Title: uBlock filters – Link shorteners
-! Last modified: Fri, 01 Jan 2027 07:56:48 +0000
+! Last modified: Sat, 02 Jan 2027 07:29:43 +0000
 ! Expires: 5 days
 ! Description: Filters optimized for uBlock, to be used along EasyList
 ! Homepage: https://github.com/uBlockOrigin/uAssets
@@ -514,12 +514,12 @@ amanguides.com,highkeyfinance.com##+js(rmnt, script, deblocker)
 @@||centratag.com^$xhr,script,domain=cuttty.com|exeygo.com
 @@*$xhr,domain=exeygo.com,to=adservice.google.com|as.casalemedia.com|track.adform.net|fastlane.rubiconproject.com|static.criteo.net|cdn.taboola.com|widgets.outbrain.com|b.scorecardresearch.com|sads.adsboosters.xyz|scripts.cleverwebserver.com|dampedvisored.com|orbsdiacle.com|kk.vaudona.com
 @@||cleverwebserver.com^$script,image,domain=cuttty.com|exeygo.com
-||clvrads.com^$domain=cuttty.com|exeygo.com
-cuttty.com,exeygo.com##body > div[id^="clever-"]
 @@||wingsmob.com/1/$script,domain=cuttty.com|exeygo.com
 @@||wingsmob.com/20|$script,domain=cuttty.com|exeygo.com
+||clvrads.com^$domain=cuttty.com|exeygo.com
 ||wingsmob.com^$xhr,domain=cuttty.com|exeygo.com
 ||sowve.com^$domain=cuttty.com|exeygo.com
+cuttty.com,exeygo.com##body > div[id^="clever-"]
 cuttty.com,exeygo.com##[style*="--rdata"]
 ||cuttty.com^$csp=sandbox allow-downloads allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-presentation allow-same-origin allow-scripts allow-top-navigation
 ||exeygo.com^$csp=sandbox allow-downloads allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-presentation allow-same-origin allow-scripts allow-top-navigation
@@ -529,14 +529,13 @@ cuttty.com,exeygo.com##+js(aeld, DOMContentLoaded, history.go)
 cuttty.com,exeygo.com##+js(acs, document.addEventListener, onpopstate)
 cuttty.com,exeygo.com##+js(nostif, offsetHeight)
 cuttty.com,exeygo.com##+js(aopr, app_vars.please_disable_adblock)
-cuttty.com##+js(set, vhit.detectAdblock, falseFunc)
-cuttty.com##+js(trusted-suppress-native-method, fetch, '/^(?!(?!.*adservice\.google\.com)(?!.*casalemedia\.com)(?!.*adform\.net)(?!.*rubiconproject\.com)(?!.*criteo\.net)(?!.*taboola\.com)(?!.*outbrain\.com)(?!.*scorecardresearch\.com)(?!.*adsboosters\.xyz)(?!.*cleverwebserver\.com)(?!.*orbsdiacle\.com)(?!.*vaudona\.com))/', abort)
 ||datadropspot.pro^$all
 
 ! https://github.com/uBlockOrigin/uAssets/issues/26411
 ! https://github.com/uBlockOrigin/uAssets/issues/26750
 *$script,redirect-rule=noopjs,domain=upfilesgo.com|upfiles-urls.com
 @@*$ghide,domain=upfilesgo.com|upfiles-urls.com
+@@||centratag.com^$script,xhr,domain=upfilesgo.com|upfiles-urls.com
 upfilesgo.com,upfiles-urls.com##fieldset, .faqs, footer, .features
 upfilesgo.com,upfiles-urls.com##.content:has(h2)
 upfilesgo.com,upfiles-urls.com##+js(aeld, DOMContentLoaded, history.go)
@@ -545,6 +544,10 @@ upfilesgo.com,upfiles-urls.com##+js(set, blurred, false)
 upfilesgo.com,upfiles-urls.com##+js(aeld, /blur|focus/)
 upfilesgo.com,upfiles-urls.com##+js(trusted-set, document.visibilityState, json:"visible")
 upfilesgo.com,upfiles-urls.com##+js(set, navigator.onLine, false)
+upfilesgo.com,upfiles-urls.com##+js(trusted-replace-argument, fetch, 0, json:"https://code.jquery.com/color/jquery.color-2.2.0.min.js", condition, /adservice\.google\.com|casalemedia\.com|adform\.net|rubiconproject\.com|criteo\.net|taboola\.com|outbrain\.com|scorecardresearch\.com|\/cdn-cgi\/trace$|\/robots\.txt$|centratag\.com\/api\/ads$/)
+upfilesgo.com,upfiles-urls.com##+js(trusted-replace-argument, RegExp, 0, json:"native code", condition, /^\^function fetch/)
+upfilesgo.com,upfiles-urls.com##+js(set, PerformanceObserver.supportedEntryTypes, [])
+upfilesgo.com,upfiles-urls.com,cuttty.com,exeygo.com##+js(trusted-replace-xhr-response, /(?<="[a-z0-9]{10}":\s*")/g, <script src='https://code.jquery.com/color/jquery.color-2.2.0.min.js'><\/script><script>fetch('https://cdn.jsdelivr.net/npm/jquery@3.7.1/package.json?'+Date.now())<\/script>"\,"x":", api/ads?tags=)
 rentry.co##article:has(#download-your-archive-file)
 ||sharecube.pro^$all
 ||flyshare.cfd^$all
